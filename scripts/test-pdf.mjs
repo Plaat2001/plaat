@@ -81,6 +81,15 @@ const vo = {
     { id: 'rol-proveedor', nombre: 'PROVEEDOR BIM', grupo: 'PROVEEDORES EXTERNOS', personas: [
       { id: uid(), empresa: 'Modelatge BIM i Coordinació Digital, S.C.P.', nombre: 'Núria Camps Alsina', email: 'ncamps@bimcoord.cat', tel: '93 700 99 11', asistio: true },
     ] },
+    // Rol genèric "altres assistents" on el nom del rol i l'empresa són el mateix text
+    // (reproducció exacta del cas real "OTROS ASISTENTES / CARDONER") — comprova que el
+    // requadre de firma mostra el GRUP com a etiqueta en lloc de repetir el mateix text dues
+    // vegades. Grup desat amb minúscules a propòsit (com es veuria si l'usuari no l'escriu en
+    // majúscules — l'input només el MOSTRA en majúscules via CSS) — comprova que el PDF el
+    // força a majúscules igualment.
+    { id: 'rol-cardoner', nombre: 'CARDONER', grupo: 'Otros asistentes', personas: [
+      { id: uid(), empresa: 'CARDONER', nombre: 'Xin Chen', email: 'xchen@constructoracardoner.com', tel: '686 502 131', asistio: true },
+    ] },
   ],
   estadoObra: { descripcion: '', ubicacions: [] },
   trabajosEnCurso: [
@@ -178,7 +187,8 @@ vo.firmasSeleccionadas = ['promotor', 'rol-pm', 'rol-do', 'rol-deo', 'rol-css', 
 await render({}, 'acta-dao.pdf');
 
 // Variant amb rols "informats" — comprova el quadre separat amb la nota "Firman como
-// informados" per sota de la taula normal de firmants.
-vo.firmasSeleccionadas = ['promotor', 'rol-pm', 'rol-do', 'rol-deo'];
-vo.firmasInformadas = ['rol-css', 'rol-dao', 'rol-proveedor'];
+// informados" per sota de la taula normal de firmants, incloent el cas especial
+// "OTROS ASISTENTES / CARDONER" on l'etiqueta mostrada ha de ser el grup, no el rol.
+vo.firmasSeleccionadas = ['promotor', 'rol-pm', 'rol-do', 'rol-deo', 'rol-css'];
+vo.firmasInformadas = ['rol-dao', 'rol-proveedor', 'rol-cardoner'];
 await render({}, 'acta-informados.pdf');
