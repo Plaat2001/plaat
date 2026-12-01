@@ -12318,7 +12318,17 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
     ...(ids.includes('promotor') ? [{ rol: 'PROMOTOR', empresa: (obra.propiedad || obra.cliente || '').toUpperCase() }] : []),
     ...(vo.equipo || [])
       .filter(r => ids.includes(r.id))
-      .map(r => ({ rol: r.nombre, empresa: r.personas?.find(p => p.empresa)?.empresa || '' })),
+      .map(r => {
+        const empresa = r.personas?.find(p => p.empresa)?.empresa || '';
+        // Quan el nom del rol i l'empresa coincideixen (p.ex. un grup "OTROS ASISTENTES" amb
+        // un rol genèric creat amb el mateix nom que la companyia), repetir el mateix text dues
+        // vegades al requadre queda estrany — es mostra el grup com a etiqueta principal en lloc
+        // del nom del rol, igual que al model de referència de l'obra Conren Tramway.
+        if (r.grupo && empresa.trim().toUpperCase() === r.nombre.trim().toUpperCase() && r.grupo.trim().toUpperCase() !== r.nombre.trim().toUpperCase()) {
+          return { rol: r.grupo, empresa: r.nombre };
+        }
+        return { rol: r.nombre, empresa };
+      }),
   ];
   const firmants = mapaFirmant(seleccioFirmes);
   const informats = mapaFirmant(seleccioInformats);
