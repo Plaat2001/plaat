@@ -9818,44 +9818,31 @@ function ModuloActaVO({ obra, onSave }) {
           l'equip, ve directament de les dades de la pròpia obra (propiedad/cliente). */}
       <div style={{ border: '1px solid #E8E7E1', borderRadius: 10, padding: '12px 14px', marginBottom: 14 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: '#141412', marginBottom: 3 }}>Firmas del acta</div>
-        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra en concreto. La "I" marca, de forma excepcional, que un rol firma solo "como informado" (cuadro separado al final, con la nota correspondiente).</div>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : '1fr 1fr 1fr', gap: 8 }}>
+        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra, y si lo hacen como firmantes o solo "como informados" (cuadro separado al final, con la nota correspondiente).</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {[{ id: 'promotor', nombre: 'PROMOTOR' }, ...(vo.equipo || [])].map(r => {
             const firma = (vo.firmasSeleccionadas||[]).includes(r.id);
             const informado = (vo.firmasInformadas||[]).includes(r.id);
-            const actiu = firma || informado;
-            const toggleActiu = () => {
-              const curFirma = vo.firmasSeleccionadas || [];
-              const curInf = vo.firmasInformadas || [];
-              guardarVO(actiu
-                ? { ...vo, firmasSeleccionadas: curFirma.filter(x => x !== r.id), firmasInformadas: curInf.filter(x => x !== r.id) }
-                : { ...vo, firmasSeleccionadas: [...curFirma, r.id] });
-            };
-            const toggleInformado = () => {
-              if (!actiu) return; // la "I" només té sentit si el rol ja està seleccionat per firmar
+            const setEstat = estat => {
               const curFirma = vo.firmasSeleccionadas || [];
               const curInf = vo.firmasInformadas || [];
               guardarVO({
                 ...vo,
-                firmasSeleccionadas: informado ? [...curFirma.filter(x => x !== r.id), r.id] : curFirma.filter(x => x !== r.id),
-                firmasInformadas: informado ? curInf.filter(x => x !== r.id) : [...curInf.filter(x => x !== r.id), r.id],
+                firmasSeleccionadas: estat === 'firma' ? [...curFirma.filter(x => x !== r.id), r.id] : curFirma.filter(x => x !== r.id),
+                firmasInformadas: estat === 'informado' ? [...curInf.filter(x => x !== r.id), r.id] : curInf.filter(x => x !== r.id),
               });
             };
             return (
-              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 8px', borderRadius: 7, background: actiu ? '#F5F4F0' : 'transparent' }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer', flex: 1, minWidth: 0 }}>
-                  <input type="checkbox" checked={actiu} onChange={toggleActiu} style={{ width: 15, height: 15, flexShrink: 0 }} />
-                  <span style={{ fontSize: 12, color: '#141412' }}>{r.nombre}</span>
-                </label>
-                <button type="button" onClick={toggleInformado} disabled={!actiu}
-                  title={informado ? 'Firma como informado — pulsa para que vuelva a firmar normalmente' : 'Marcar para que firme solo "como informado"'}
-                  style={{
-                    width: 17, height: 17, borderRadius: '50%', flexShrink: 0, fontSize: 9.5, fontWeight: 700, lineHeight: '15px', padding: 0,
-                    border: informado ? '1px solid #7C4A00' : '1px solid #D4D3CE',
-                    background: informado ? '#FEF3DB' : 'transparent',
-                    color: informado ? '#7C4A00' : (actiu ? '#B5B4AF' : '#E5E4DF'),
-                    cursor: actiu ? 'pointer' : 'default',
-                  }}>I</button>
+              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '5px 8px', borderRadius: 7, background: (firma || informado) ? '#F5F4F0' : 'transparent' }}>
+                <span style={{ fontSize: 12, color: '#141412', flex: 1, minWidth: 0 }}>{r.nombre}</span>
+                <button type="button" onClick={() => setEstat(firma ? null : 'firma')}
+                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: firma ? '1px solid #141412' : '1px solid #E0DFD9', background: firma ? '#141412' : 'transparent', color: firma ? '#fff' : '#6B6B66', fontWeight: firma ? 600 : 400, flexShrink: 0 }}>
+                  Firma
+                </button>
+                <button type="button" onClick={() => setEstat(informado ? null : 'informado')}
+                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: informado ? '1px solid #7C4A00' : '1px solid #E0DFD9', background: informado ? '#FEF3DB' : 'transparent', color: informado ? '#7C4A00' : '#6B6B66', fontWeight: informado ? 600 : 400, flexShrink: 0 }}>
+                  Informado
+                </button>
               </div>
             );
           })}
@@ -12318,26 +12305,12 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
     ...(ids.includes('promotor') ? [{ rol: 'PROMOTOR', empresa: (obra.propiedad || obra.cliente || '').toUpperCase() }] : []),
     ...(vo.equipo || [])
       .filter(r => ids.includes(r.id))
-      .map(r => {
-        const empresa = r.personas?.find(p => p.empresa)?.empresa || '';
-        // Quan el nom del rol i l'empresa coincideixen (p.ex. un grup "OTROS ASISTENTES" amb
-        // un rol genèric creat amb el mateix nom que la companyia), repetir el mateix text dues
-        // vegades al requadre queda estrany — es mostra el grup com a etiqueta principal en lloc
-        // del nom del rol, igual que al model de referència de l'obra Conren Tramway.
-        if (r.grupo && empresa.trim().toUpperCase() === r.nombre.trim().toUpperCase() && r.grupo.trim().toUpperCase() !== r.nombre.trim().toUpperCase()) {
-          // .toUpperCase(): el camp "grupo" només es mostra en majúscules a l'editor via CSS
-          // (text-transform), el valor real desat pot tenir minúscules — forcem-ho aquí perquè
-          // coincideixi amb la resta de noms de rol, que l'usuari ja escriu directament en majúscules.
-          return { rol: r.grupo.toUpperCase(), empresa: r.nombre };
-        }
-        return { rol: r.nombre, empresa };
-      }),
+      .map(r => ({ rol: r.nombre, empresa: r.personas?.find(p => p.empresa)?.empresa || '' })),
   ];
   const firmants = mapaFirmant(seleccioFirmes);
   const informats = mapaFirmant(seleccioInformats);
 
-  // Dibuixar firma individual — text alineat a l'esquerra (com al model de referència:
-  // el rol/empresa són una etiqueta impresa sota la línia de firma, no un text centrat).
+  // Dibuixar firma individual centrada
   function dibuixaFirma(fx, fy, fw, firmant) {
     setLW(0.4); doc.line(fx, fy + fH2, fx + fw, fy + fH2);
     const lines1 = doc.splitTextToSize(firmant.rol, fw - 4);
@@ -12345,10 +12318,10 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
     const totalLines = lines1.length + lines2.length;
     let ty = fy + fH2 - totalLines * lh65 - 1;
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(0,0,0);
-    lines1.forEach(l => { doc.text(l, fx, ty); ty += lh65; });
+    lines1.forEach(l => { doc.text(l, fx + fw/2, ty, { align:'center' }); ty += lh65; });
     if (lines2.length) {
       doc.setFont('helvetica','normal');
-      lines2.forEach(l => { doc.text(l, fx, ty); ty += lh65; });
+      lines2.forEach(l => { doc.text(l, fx + fw/2, ty, { align:'center' }); ty += lh65; });
     }
   }
 
