@@ -8640,6 +8640,11 @@ function migrateVO(raw) {
       vo.firmasSeleccionadas = nova;
     }
   }
+  // Rols que firmen com a "informats" (separats a part al quadre de firmes, amb la nota
+  // "Firman como informados") en lloc de firmants normals. Retrocompatible: per defecte buit.
+  if (!Array.isArray(vo.firmasInformadas)) {
+    vo.firmasInformadas = [];
+  }
   if (!Array.isArray(vo.secciones)) {
     const secs = getDefaultSecciones();
     if (Array.isArray(vo.temas)) {
@@ -9813,21 +9818,32 @@ function ModuloActaVO({ obra, onSave }) {
           l'equip, ve directament de les dades de la pròpia obra (propiedad/cliente). */}
       <div style={{ border: '1px solid #E8E7E1', borderRadius: 10, padding: '12px 14px', marginBottom: 14 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: '#141412', marginBottom: 3 }}>Firmas del acta</div>
-        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra en concreto.</div>
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : '1fr 1fr 1fr', gap: 8 }}>
+        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra, y si lo hacen como firmantes o solo "como informados" (cuadro separado al final, con la nota correspondiente).</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {[{ id: 'promotor', nombre: 'PROMOTOR' }, ...(vo.equipo || [])].map(r => {
-            const actiu = (vo.firmasSeleccionadas||[]).includes(r.id);
+            const firma = (vo.firmasSeleccionadas||[]).includes(r.id);
+            const informado = (vo.firmasInformadas||[]).includes(r.id);
+            const setEstat = estat => {
+              const curFirma = vo.firmasSeleccionadas || [];
+              const curInf = vo.firmasInformadas || [];
+              guardarVO({
+                ...vo,
+                firmasSeleccionadas: estat === 'firma' ? [...curFirma.filter(x => x !== r.id), r.id] : curFirma.filter(x => x !== r.id),
+                firmasInformadas: estat === 'informado' ? [...curInf.filter(x => x !== r.id), r.id] : curInf.filter(x => x !== r.id),
+              });
+            };
             return (
-              <label key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer', padding: '6px 8px', borderRadius: 7, background: actiu ? '#F5F4F0' : 'transparent' }}>
-                <input type="checkbox" checked={actiu}
-                  onChange={() => {
-                    const cur = vo.firmasSeleccionadas || [];
-                    const nou = actiu ? cur.filter(x => x !== r.id) : [...cur, r.id];
-                    guardarVO({ ...vo, firmasSeleccionadas: nou });
-                  }}
-                  style={{ width: 15, height: 15, flexShrink: 0 }} />
-                <span style={{ fontSize: 12, color: '#141412' }}>{r.nombre}</span>
-              </label>
+              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '5px 8px', borderRadius: 7, background: (firma || informado) ? '#F5F4F0' : 'transparent' }}>
+                <span style={{ fontSize: 12, color: '#141412', flex: 1, minWidth: 0 }}>{r.nombre}</span>
+                <button type="button" onClick={() => setEstat(firma ? null : 'firma')}
+                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: firma ? '1px solid #141412' : '1px solid #E0DFD9', background: firma ? '#141412' : 'transparent', color: firma ? '#fff' : '#6B6B66', fontWeight: firma ? 600 : 400, flexShrink: 0 }}>
+                  Firma
+                </button>
+                <button type="button" onClick={() => setEstat(informado ? null : 'informado')}
+                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: informado ? '1px solid #7C4A00' : '1px solid #E0DFD9', background: informado ? '#FEF3DB' : 'transparent', color: informado ? '#7C4A00' : '#6B6B66', fontWeight: informado ? 600 : 400, flexShrink: 0 }}>
+                  Informado
+                </button>
+              </div>
             );
           })}
         </div>
@@ -11123,6 +11139,7 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
     dia:         esCA ? 'DIA' : 'DÍA',
     temp:        'TEMP.',
     prec:        esCA ? 'PREC.' : 'PREC.',
+    firmanInformados: esCA ? 'Signen com a informats' : 'Firman como informados',
   };
 
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
@@ -12281,14 +12298,17 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
   // tal com surten a l'equip tècnic (vo.equipo) de l'obra. "Promotor" és l'únic cas especial,
   // no és un rol de l'equip, ve directament de les dades de la pròpia obra.
   const seleccioFirmes = vo.firmasSeleccionadas || ['promotor', ...(vo.equipo||[]).map(r => r.id)];
-  const firmants = [
+  const seleccioInformats = vo.firmasInformadas || [];
+  const mapaFirmant = ids => [
     // .toUpperCase() perquè coincideixi amb la capçalera de l'acta (dibuixarCapçalera), que
     // ja mostra el promotor en majúscules — mateixa convenció que la resta de generadors PDF.
-    ...(seleccioFirmes.includes('promotor') ? [{ rol: 'PROMOTOR', empresa: (obra.propiedad || obra.cliente || '').toUpperCase() }] : []),
+    ...(ids.includes('promotor') ? [{ rol: 'PROMOTOR', empresa: (obra.propiedad || obra.cliente || '').toUpperCase() }] : []),
     ...(vo.equipo || [])
-      .filter(r => seleccioFirmes.includes(r.id))
+      .filter(r => ids.includes(r.id))
       .map(r => ({ rol: r.nombre, empresa: r.personas?.find(p => p.empresa)?.empresa || '' })),
   ];
+  const firmants = mapaFirmant(seleccioFirmes);
+  const informats = mapaFirmant(seleccioInformats);
 
   // Dibuixar firma individual centrada
   function dibuixaFirma(fx, fy, fw, firmant) {
@@ -12313,6 +12333,21 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
       const fw = CW / fila.length;
       fila.forEach((f, j) => dibuixaFirma(ML + j*fw, y, fw, f));
       y += fH2 + (i+3 >= firmants.length ? 6 : 8);
+    }
+  }
+
+  // Rols que firmen "com a informats" — separats de la taula de firmants normals, amb la
+  // seva pròpia nota, mateix format de quadre de firma.
+  if (informats.length > 0) {
+    checkPage(8 + fH2 + 8);
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(0,0,0);
+    doc.text(T.firmanInformados, ML, y); y += 8;
+    for (let i = 0; i < informats.length; i += 3) {
+      const fila = informats.slice(i, i+3);
+      checkPage(fH2 + 8);
+      const fw = CW / fila.length;
+      fila.forEach((f, j) => dibuixaFirma(ML + j*fw, y, fw, f));
+      y += fH2 + (i+3 >= informats.length ? 6 : 8);
     }
   }
 

@@ -176,3 +176,9 @@ await render({}, 'acta-normal.pdf');
 // firmes amb 8 firmants (files de 3+3+2)
 vo.firmasSeleccionadas = ['promotor', 'rol-pm', 'rol-do', 'rol-deo', 'rol-css', 'rol-ec', 'rol-dao', 'rol-proveedor'];
 await render({}, 'acta-dao.pdf');
+
+// Variant amb rols "informats" — comprova el quadre separat amb la nota "Firman como
+// informados" per sota de la taula normal de firmants.
+vo.firmasSeleccionadas = ['promotor', 'rol-pm', 'rol-do', 'rol-deo'];
+vo.firmasInformadas = ['rol-css', 'rol-dao', 'rol-proveedor'];
+await render({}, 'acta-informados.pdf');
