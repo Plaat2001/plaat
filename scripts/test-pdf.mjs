@@ -84,8 +84,10 @@ const vo = {
     // Rol genèric "altres assistents" on el nom del rol i l'empresa són el mateix text
     // (reproducció exacta del cas real "OTROS ASISTENTES / CARDONER") — comprova que el
     // requadre de firma mostra el GRUP com a etiqueta en lloc de repetir el mateix text dues
-    // vegades.
-    { id: 'rol-cardoner', nombre: 'CARDONER', grupo: 'OTROS ASISTENTES', personas: [
+    // vegades. Grup desat amb minúscules a propòsit (com es veuria si l'usuari l'escriu sense
+    // majúscules — l'input només el MOSTRA en majúscules via CSS) — comprova que el PDF el
+    // força a majúscules igualment.
+    { id: 'rol-cardoner', nombre: 'CARDONER', grupo: 'Otros asistentes', personas: [
       { id: uid(), empresa: 'CARDONER', nombre: 'Xin Chen', email: 'xchen@constructoracardoner.com', tel: '686 502 131', asistio: true },
     ] },
   ],

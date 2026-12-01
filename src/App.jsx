@@ -12325,7 +12325,10 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
         // vegades al requadre queda estrany — es mostra el grup com a etiqueta principal en lloc
         // del nom del rol, igual que al model de referència de l'obra Conren Tramway.
         if (r.grupo && empresa.trim().toUpperCase() === r.nombre.trim().toUpperCase() && r.grupo.trim().toUpperCase() !== r.nombre.trim().toUpperCase()) {
-          return { rol: r.grupo, empresa: r.nombre };
+          // .toUpperCase(): el camp "grupo" només es mostra en majúscules a l'editor via CSS
+          // (text-transform), el valor real desat pot tenir minúscules — forcem-ho aquí perquè
+          // coincideixi amb la resta de noms de rol, que l'usuari ja escriu directament en majúscules.
+          return { rol: r.grupo.toUpperCase(), empresa: r.nombre };
         }
         return { rol: r.nombre, empresa };
       }),
@@ -12333,7 +12336,8 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
   const firmants = mapaFirmant(seleccioFirmes);
   const informats = mapaFirmant(seleccioInformats);
 
-  // Dibuixar firma individual centrada
+  // Dibuixar firma individual — text alineat a l'esquerra (com al model de referència:
+  // el rol/empresa són una etiqueta impresa sota la línia de firma, no un text centrat).
   function dibuixaFirma(fx, fy, fw, firmant) {
     setLW(0.4); doc.line(fx, fy + fH2, fx + fw, fy + fH2);
     const lines1 = doc.splitTextToSize(firmant.rol, fw - 4);
@@ -12341,10 +12345,10 @@ async function generarActaVO_v2(obra, vo, idioma = 'ca', opcions = {}) {
     const totalLines = lines1.length + lines2.length;
     let ty = fy + fH2 - totalLines * lh65 - 1;
     doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(0,0,0);
-    lines1.forEach(l => { doc.text(l, fx + fw/2, ty, { align:'center' }); ty += lh65; });
+    lines1.forEach(l => { doc.text(l, fx, ty); ty += lh65; });
     if (lines2.length) {
       doc.setFont('helvetica','normal');
-      lines2.forEach(l => { doc.text(l, fx + fw/2, ty, { align:'center' }); ty += lh65; });
+      lines2.forEach(l => { doc.text(l, fx, ty); ty += lh65; });
     }
   }
 
