@@ -9818,31 +9818,44 @@ function ModuloActaVO({ obra, onSave }) {
           l'equip, ve directament de les dades de la pròpia obra (propiedad/cliente). */}
       <div style={{ border: '1px solid #E8E7E1', borderRadius: 10, padding: '12px 14px', marginBottom: 14 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: '#141412', marginBottom: 3 }}>Firmas del acta</div>
-        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra, y si lo hacen como firmantes o solo "como informados" (cuadro separado al final, con la nota correspondiente).</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ fontSize: 11.5, color: '#9B9B97', marginBottom: 10 }}>Elige qué roles del equipo deben firmar esta obra en concreto. La "I" marca, de forma excepcional, que un rol firma solo "como informado" (cuadro separado al final, con la nota correspondiente).</div>
+        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : '1fr 1fr 1fr', gap: 8 }}>
           {[{ id: 'promotor', nombre: 'PROMOTOR' }, ...(vo.equipo || [])].map(r => {
             const firma = (vo.firmasSeleccionadas||[]).includes(r.id);
             const informado = (vo.firmasInformadas||[]).includes(r.id);
-            const setEstat = estat => {
+            const actiu = firma || informado;
+            const toggleActiu = () => {
+              const curFirma = vo.firmasSeleccionadas || [];
+              const curInf = vo.firmasInformadas || [];
+              guardarVO(actiu
+                ? { ...vo, firmasSeleccionadas: curFirma.filter(x => x !== r.id), firmasInformadas: curInf.filter(x => x !== r.id) }
+                : { ...vo, firmasSeleccionadas: [...curFirma, r.id] });
+            };
+            const toggleInformado = () => {
+              if (!actiu) return; // la "I" només té sentit si el rol ja està seleccionat per firmar
               const curFirma = vo.firmasSeleccionadas || [];
               const curInf = vo.firmasInformadas || [];
               guardarVO({
                 ...vo,
-                firmasSeleccionadas: estat === 'firma' ? [...curFirma.filter(x => x !== r.id), r.id] : curFirma.filter(x => x !== r.id),
-                firmasInformadas: estat === 'informado' ? [...curInf.filter(x => x !== r.id), r.id] : curInf.filter(x => x !== r.id),
+                firmasSeleccionadas: informado ? [...curFirma.filter(x => x !== r.id), r.id] : curFirma.filter(x => x !== r.id),
+                firmasInformadas: informado ? curInf.filter(x => x !== r.id) : [...curInf.filter(x => x !== r.id), r.id],
               });
             };
             return (
-              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '5px 8px', borderRadius: 7, background: (firma || informado) ? '#F5F4F0' : 'transparent' }}>
-                <span style={{ fontSize: 12, color: '#141412', flex: 1, minWidth: 0 }}>{r.nombre}</span>
-                <button type="button" onClick={() => setEstat(firma ? null : 'firma')}
-                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: firma ? '1px solid #141412' : '1px solid #E0DFD9', background: firma ? '#141412' : 'transparent', color: firma ? '#fff' : '#6B6B66', fontWeight: firma ? 600 : 400, flexShrink: 0 }}>
-                  Firma
-                </button>
-                <button type="button" onClick={() => setEstat(informado ? null : 'informado')}
-                  style={{ fontSize: 11, padding: '4px 9px', borderRadius: 6, cursor: 'pointer', border: informado ? '1px solid #7C4A00' : '1px solid #E0DFD9', background: informado ? '#FEF3DB' : 'transparent', color: informado ? '#7C4A00' : '#6B6B66', fontWeight: informado ? 600 : 400, flexShrink: 0 }}>
-                  Informado
-                </button>
+              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 8px', borderRadius: 7, background: actiu ? '#F5F4F0' : 'transparent' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer', flex: 1, minWidth: 0 }}>
+                  <input type="checkbox" checked={actiu} onChange={toggleActiu} style={{ width: 15, height: 15, flexShrink: 0 }} />
+                  <span style={{ fontSize: 12, color: '#141412' }}>{r.nombre}</span>
+                </label>
+                <button type="button" onClick={toggleInformado} disabled={!actiu}
+                  title={informado ? 'Firma como informado — pulsa para que vuelva a firmar normalmente' : 'Marcar para que firme solo "como informado"'}
+                  style={{
+                    width: 17, height: 17, borderRadius: '50%', flexShrink: 0, fontSize: 9.5, fontWeight: 700, lineHeight: '15px', padding: 0,
+                    border: informado ? '1px solid #7C4A00' : '1px solid #D4D3CE',
+                    background: informado ? '#FEF3DB' : 'transparent',
+                    color: informado ? '#7C4A00' : (actiu ? '#B5B4AF' : '#E5E4DF'),
+                    cursor: actiu ? 'pointer' : 'default',
+                  }}>I</button>
               </div>
             );
           })}
