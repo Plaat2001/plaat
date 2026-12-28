@@ -1,0 +1,4538 @@
+{
+ "1021": {
+  "titulo": "TABIQUES DE LADRILLO Y BLOQUE",
+  "muestras": 8,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "E": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "G": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 6,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 7
+   }
+  }
+ },
+ "1031": {
+  "titulo": "TABIQUES DE PLACAS Y PANELES",
+  "muestras": 17,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "E": {
+    "exigido": 17,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "G": {
+    "exigido": 17,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 17,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 17,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "O": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "Q": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 17
+   }
+  }
+ },
+ "1041": {
+  "titulo": "FALSO TECHO DE PLACA DE YESO",
+  "muestras": 4,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "E": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "G": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   }
+  }
+ },
+ "1130": {
+  "titulo": "IMPERMEABILIZACIÓN BAJO RASANTE",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "1140": {
+  "titulo": "IMPERMEABILIZACIÓN SOBRE RASANTE",
+  "muestras": 5,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "E": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "G": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "K": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "M": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   }
+  }
+ },
+ "1211": {
+  "titulo": "AISLAMIENTOS",
+  "muestras": 13,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "E": {
+    "exigido": 13,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "G": {
+    "exigido": 13,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 11,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "O": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 10
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "Q": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 12
+   }
+  }
+ },
+ "1311": {
+  "titulo": "ALICATADOS",
+  "muestras": 4,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "E": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "G": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   }
+  }
+ },
+ "1321": {
+  "titulo": "APLACADOS",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "1331": {
+  "titulo": "REVOCOS",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "1351": {
+  "titulo": "GUARNECIDOS Y ENLUCIDOS",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "1381": {
+  "titulo": "REVESTIMIENTO LIGERO",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "1391": {
+  "titulo": "PINTURAS",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "N": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "1421": {
+  "titulo": "SUBBASES Y RECRECIDOS",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "1431": {
+  "titulo": "SOLERA DE HORMIGÓN",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "1511": {
+  "titulo": "VENTANAS Y BALCONERAS",
+  "muestras": 4,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "E": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "1531": {
+  "titulo": "PUERTAS",
+  "muestras": 21,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "E": {
+    "exigido": 20,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "G": {
+    "exigido": 21,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 16
+   },
+   "I": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 16
+   },
+   "J": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 18
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "L": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 16
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "R": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 18
+   }
+  }
+ },
+ "1611": {
+  "titulo": "BARANDILLAS Y CERRAJERÍA",
+  "muestras": 5,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "E": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "G": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "I": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "L": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "P": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   }
+  }
+ },
+ "1641": {
+  "titulo": "SEÑALIZACIONES DE SEGURIDAD",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "1711": {
+  "titulo": "EVACUACIÓN DE AGUAS RESIDUALES Y PLUVIALES",
+  "muestras": 14,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "E": {
+    "exigido": 13,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "G": {
+    "exigido": 13,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "I": {
+    "exigido": 11,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "M": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "O": {
+    "exigido": 6,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 14
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "R": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 12
+   }
+  }
+ },
+ "1741": {
+  "titulo": "DRENAJE",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "1811": {
+  "titulo": "INSTALACIÓN DE CALEFACCIÓN",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "1821": {
+  "titulo": "INSTALACIÓN DE VENTILACIÓN",
+  "muestras": 12,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "E": {
+    "exigido": 12,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "G": {
+    "exigido": 12,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "I": {
+    "exigido": 11,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "R": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 10
+   }
+  }
+ },
+ "1911": {
+  "titulo": "INSTALACIÓN DE CLIMATIZACIÓN",
+  "muestras": 21,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "E": {
+    "exigido": 21,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "G": {
+    "exigido": 21,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 17,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "I": {
+    "exigido": 19,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "M": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "O": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 21
+   }
+  }
+ },
+ "2011": {
+  "titulo": "INSTALACIÓN ELÉCTRICA BAJA TENSIÓN",
+  "muestras": 37,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 37
+   },
+   "E": {
+    "exigido": 30,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 36
+   },
+   "G": {
+    "exigido": 33,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "H": {
+    "exigido": 27,
+    "voluntario": 0,
+    "vacio": 10
+   },
+   "I": {
+    "exigido": 30,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "J": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 35
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 37
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 36
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 37
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 37
+   },
+   "O": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 35
+   },
+   "P": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 30
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 36
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 37
+   }
+  }
+ },
+ "2013": {
+  "titulo": "CENTRO DE TRANSFORMACIÓN",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "2021": {
+  "titulo": "CONTRIBUCIÓN FOTOVOLTAICA",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "2031": {
+  "titulo": "ILUMINACIÓN",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "2211": {
+  "titulo": "INSTALACIÓN DE AGUA",
+  "muestras": 20,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "E": {
+    "exigido": 19,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "G": {
+    "exigido": 19,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 11,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "I": {
+    "exigido": 11,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "M": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "N": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "O": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 17
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 19
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   }
+  }
+ },
+ "2212": {
+  "titulo": "RIEGO",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "2311": {
+  "titulo": "INSTALACIÓN DE PROTECCIÓN AL FUEGO",
+  "muestras": 13,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "E": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "G": {
+    "exigido": 12,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "I": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "K": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 10
+   },
+   "L": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "O": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "P": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 13
+   },
+   "R": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 9
+   }
+  }
+ },
+ "2411": {
+  "titulo": "PARARRAYOS",
+  "muestras": 5,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "E": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 4,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "I": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "P": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "R": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "2511": {
+  "titulo": "TELECOMUNICACIONES",
+  "muestras": 20,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "E": {
+    "exigido": 20,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "G": {
+    "exigido": 18,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "H": {
+    "exigido": 15,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "I": {
+    "exigido": 18,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "O": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 18
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 20
+   }
+  }
+ },
+ "2621": {
+  "titulo": "ASCENSORES",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "2712": {
+  "titulo": "CONTROL CENTRALIZADO / DOMÓTICA",
+  "muestras": 4,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   }
+  }
+ },
+ "2811": {
+  "titulo": "APARATOS SANITARIOS Y EQUIPAMIENTO DE BAÑOS",
+  "muestras": 12,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "E": {
+    "exigido": 12,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "G": {
+    "exigido": 12,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 10,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "L": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 11
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 12
+   }
+  }
+ },
+ "2910": {
+  "titulo": "MOBILIARIO, EQUIPAMIENTOS Y JARDINERÍA",
+  "muestras": 8,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "E": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 6,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 8,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 8
+   }
+  }
+ },
+ "0181": {
+  "titulo": "ANCLAJES AL TERRENO",
+  "muestras": 4,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 4
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0191": {
+  "titulo": "GESTIÓN DE RESIDUOS",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "021A": {
+  "titulo": "PILOTES IN SITU",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0212": {
+  "titulo": "CIMIENTOS Y ELEMENTOS DE CONTENCIÓN",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   }
+  }
+ },
+ "0215": {
+  "titulo": "MUROS",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0216": {
+  "titulo": "PANTALLAS DE HORMIGÓN ARMADO IN SITU",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0311": {
+  "titulo": "ESTRUCTURA DE MADERA",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0411": {
+  "titulo": "ESTRUCTURA DE HORMIGÓN",
+  "muestras": 7,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "E": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "G": {
+    "exigido": 6,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 5
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   }
+  }
+ },
+ "0511": {
+  "titulo": "ESTRUCTURA METÁLICA",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "05O1": {
+  "titulo": "PROTECCIÓN DE LA ESTRUCTURA FRENTE A LA CORROSIÓN",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "0613": {
+  "titulo": "ESTRUCTURA DE FÁBRICA DE LADRILLO CERÁMICO",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "0711": {
+  "titulo": "ESTRUCTURA PREFABRICADA",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "H": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "0831": {
+  "titulo": "CUBIERTAS",
+  "muestras": 2,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "G": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "0911": {
+  "titulo": "CERRAMIENTOS DE BLOQUE DE HORMIGÓN",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   }
+  }
+ },
+ "0921": {
+  "titulo": "CERRAMIENTOS CERÁMICOS",
+  "muestras": 3,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "E": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 3,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 3
+   }
+  }
+ },
+ "0971": {
+  "titulo": "CERRAMIENTO DE PANELES / FACHADA VENTILADA",
+  "muestras": 9,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "E": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "F": {
+    "exigido": 6,
+    "voluntario": 0,
+    "vacio": 3
+   },
+   "G": {
+    "exigido": 9,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 9,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 8
+   },
+   "J": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "K": {
+    "exigido": 9,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "O": {
+    "exigido": 2,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 9
+   },
+   "Q": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "R": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 2
+   }
+  }
+ },
+ "14B1": {
+  "titulo": "PAVIMENTO DE PIEZAS RÍGIDAS",
+  "muestras": 7,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "E": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "G": {
+    "exigido": 7,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "I": {
+    "exigido": 5,
+    "voluntario": 0,
+    "vacio": 2
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "O": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 6
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 7
+   },
+   "R": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 6
+   }
+  }
+ },
+ "14C1": {
+  "titulo": "PAVIMENTO FLEXIBLE",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "14D1": {
+  "titulo": "PAVIMENTO CONTINUO",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ },
+ "14E1": {
+  "titulo": "ACERA (URBANIZACIÓN)",
+  "muestras": 1,
+  "conteos": {
+   "D": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "E": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "F": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "G": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "H": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "I": {
+    "exigido": 1,
+    "voluntario": 0,
+    "vacio": 0
+   },
+   "J": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "K": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "L": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "M": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "N": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "O": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "P": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "Q": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   },
+   "R": {
+    "exigido": 0,
+    "voluntario": 0,
+    "vacio": 1
+   }
+  }
+ }
+}

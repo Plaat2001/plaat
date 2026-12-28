@@ -523,6 +523,12 @@ window.auth = {
   onChange(cb) {
     supabase.auth.onAuthStateChange((_e, session) => cb(session?.user || null))
   },
+  // Preparado para la futura función serverless de IA (normativa CQ): el frontend lo
+  // adjuntará como Authorization: Bearer <token> para que el backend valide la sesión.
+  async getAccessToken() {
+    const { data: s } = await supabase.auth.getSession()
+    return s?.session?.access_token || null
+  },
 }
 
 // Comprova si la xarxa ha tornat quan estem en mode "sense connexió". L'esdeveniment

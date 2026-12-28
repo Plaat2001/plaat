@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo, memo } from "react";
 import { createPortal } from "react-dom";
 import * as XLSX from "xlsx";
+import perfilesProcesoCQData from "./data/perfilesProcesoCQ.json";
+import catalogoNormativaCQData from "./data/catalogoNormativaCQ.json";
 
 // Logotip Plaat en blanc (fons transparent) — mateix wordmark que a l'Acta VO, per a fons foscos de la UI
 const LOGO_PLAAT_BLANC_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAgMAAACYCAYAAAB55er+AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAADCbSURBVHhe7Z153DVJVd81ibIvAdQMEhBkc2Rnwo5GGEBFx4ksLggERGAiiAjIJo6DxAkgCKiIBhTUYREGP4AsCdsEBsMoDIzKKiCMbIId6AbCkvXzdc6POU893fd29XJvV9/zx7ef533ee09VnTpV9evq6qpvaOrqG4Ji+Ub7eYWmrt7b1NUnmrr6uP3sw4VNXX2yqatXJ/aCIAiCA+LYH4Ki0OD9L5u6apq6+n8DOT+xFwRBEBwQx/4QFIUXA1VTV/+3qav/Yz/78L/s53mJvSAIguCAOPaHoCi8GPgfdpfP4J7e+Xfxv+3nXyT2giAIggPi2B+CoggxEARBEIzm2B+CoggxEARBEIzm2B+CoggxEARBEIyGCwPA2jhW0JWisoYYCIIgCAZz7A8r4p81dfXPm7r6Fwa/87c1DXghBoIgCILRcLlMU1eXXQmXsoH/WEETEAUSCCUPgCEGgiAIgtFw+UDLznQlwk56H7PyvLupq7c2dfXypq6e2dTVI5u6OqWpqxOburp06gQTBSUKgxADQRAEwWi4fKVlkFgrDH4Ihtc0dfX4pq5ubzMj3il6nHDMWQskxEAQBEEwGi51y850pcLue4KBDthlDzTwpSAO/rCpq1PtUYOcgyBYuigIMRAEQRCMhsuYPe1LQ4JBIiEdOD/a1NVT7HGCnLRkURBiIAiCNUOfpMe4uUR/lgGXQxIDbSAOEAb81N++2tTVS5q6upVzFgsOlxZcIQaCIAiC0XA5dDHgkTDQvxlYz0pmClCcxxy5J0IMBEGwRtQXXdXWdt2mqavb9oTP8p0rJ7aCDXAJMXAcBlQGSg2sX2zq6vSmri5pjuvz+uIuCDEQBMEaUR/7iJZ+qy93MxtLuoFbLFxCDGzGLzx8V1NXtzbnLeGZVIiBIAjWiMTAw2zG9mstC8a70Hqwf2c2Qgz0gEuIge0owPidoHy4c+I+FxeGGAiCYI1IDPy89VH+8e021K+FGMiAS4iB/qBQNdi+oKmrS5gj9yUIQgwEQbBGQgzsGC4hBvJgsGV2gN/f3NTVlcyZ+wi4EANBEKyREAM7hkuIgWEoON/R1NUJ5tBdzxCEGAiCYI2EGNgxXMaKAW3gsyTIk5/SnwvS4uf5boZgl4IgxEAQBGskxMCO4TJWDCwdiRW/qdCU6JHBW2wNwS6PSQ4xEATBGgkxsGO4DBUDGnSe1tTVzzR19eCmrh64Y0j3tKauHtXU1WObunpqU1d/3NTVOU1dXdgiALQVcc6A2QcJAjYowqe72ocgxEAQBGskxMCO4TJUDGigPSk1uhAuZTsH3rupq+fbgUQ+/wqYqZAg4Lhk0t9FAIYYCIJgjYQY2DFcxoqBk63imCLn576h4tue21+uqatTmro6OxEC6ezBULQXAbZ1psHcQRhiIAiCNUJfzs8QAzuCy1gx8H1mbGkOZ2BDFEgg+P+7qR1brIFzqlkC2XmvzUyQ7pwDbIiBIAjWSIiBHcNlrWIghYEunTVga+FzrRwMojkDaRcK2idZGnP6JcRAEARrJMTAjuFyKGLAgyBQfvn5BDeIjn1sgB1sfKWpq+u5GYo0D1MQYiAIgjUSYmDHcDlEMSD8NP4PNHVVJcE0FH3/ZS6dNO0pCDEQBMEaCTGwY7gcshgABkAF3o2auvr7pHxD4ftwc7M9h39CDARBsEZCDOwYLocuBoSC7/pNXX0qKeMQFLxzzg6EGAiCYI2EGNgxXEIMXIwC8JZNXf1PC6qcwdWjBYlfberqumZ36rUDIQaCIFgjIQZ2DJcQA0f5Jvt53ySwhqAAfrLZVIBPRYiBIAjWSIiBHcMlxMBxJAhekARXLvIRux+y7wA2pxxwQwwEQbBGQgzsGC4hBo7DdD5cuamrT7vXBVMf9EGBydsK2J7STyEGgiBYIyEGdgyXEAPtKBg5EMkHWC4EMQP075m9Kf0UYiAIgjUSYmDHcAkx0A4DI7MDPDJ434jZAX3nw3Z+g2yn6Q0hxEAQBGskxMCO4RJioJupZgf0ZgFnImBvKl+FGAiCYI2EGNgxXEIMdMPgCFds6uqzVt6cwVYokB9idqd6qyDEQBAEa0R95MOTPrQPIQYGwCXEwGZUrt+18uYEpdB3zkpsjiXEwDzoERH1RKck+Ddogalo+xx/D38um031nNbxps9FPU8P/sWvT0z60D6EGBgAlxADm6FcBOVdknLnoO9c4GYbpuhAQgxMAx26Onh+T/9/DPhUA8eh+ncJaOBXPU9dF7Id9TwN+JKfr0n6qj6EGBgAlxADm1HDvkJTV5+xMucMuP7zdVNX35rYHUOIgWFQTt3lpf8Hl7Ntqb+/qasHNHV1RlNXz27q6kVNXb2iqas3NnX1ZuO1tuX082xzqYc2dXVKU1c3sMdLqW0NGlOLDqGyDWVNMbCtnmk31NNdm7o6ramr/9jU1XOaunpxU1evaurqTQb1zKD0Unsr6Mymrh7c1NUPWpxcpsX23P7UTMVQUntTMTZf8M1m67vt9FetuUr7ry7Ur93N2UvT2AVz1f0scAkxsB113ENUqlAwT3lwUYiBPDQQp3+/VlNXP97U1W80dXVOU1cfHzgD5KEe2KPivzV19etNXZ3a1NUJSbpFdhoFoAEp/RuDy/3skd/bnbgfA3HC4Wb/tamrX23q6s7WHn3aquc0n0E312jq6q+dj1O/b0L9mvZ2CXrAJcTAdjSAcIdImXOeX4k5pq5CDPQj7Yz5/TbWeZ9ndx+pb4AYp649+KyN9DOpLfi8zSSwkJTOLs3jGP/ru9ilbJyvcatMbt3U1WUTe6WgWQCfb3b9vGNTV8+wgaVrUEnrb2w9/0NTVy9v6urebibQ5zHN+xBOHFHPt3B331OC4LqZxVGa5jb4DmU52dolPsSXOf2ZUD0/2sp625b05qa4tsQlxMB2VLa7W5m7OoFNSEAwjYyttjvUXEIMbCYdHK7X1NXpTV39VYcv1MET2zl+bENTm96u/3/a3Uvs7sXncWg7Ujw9qyUvOdB5jsnHPkjzyoDEbAx7e6Tl8/WRO/3cBt8nXmQ3FRzMPvAIiQFJ+RsjCjRL+ZaWvPSFfF49sTcGxS/i65Mt6Q0l9WVpFNWWuIQY2I7KxhT/0A5EYgDVi60QA/NBB+c7Oe4Oed7LSZQqO35S553jszFIHKTCAP9zF6mYoB5yO2l9l0cdpPM1F6t9kB/+jdkpoT37POIvZt1en9SnZneWUM+sNfmRJP+5bU5xgS3SoWxpXXYhH3ypqat/ndgbgxcDnMOi8qfp90H1xe+pX3NJbe+KEttSiIGeqMHQgDSgUNmpTzYhMfDbZivEwPSkd1zcdbMALK2HJdxxUE+ahdDfzrfZJ+U/J0a8GMCW4q0vipsSOrC0nn/MYtiXZ2n17NslCxLv4PKf42v1RYrrVHBsQnmgD5tLDFxoaSzB9/uipLb0dbiEGNiOgv3yI94oUOfMSYjYmsJfIQYuxvvzJFsNrnISq2mHvCSUP/371U1d3djK0neW4FDEgM/XnZq6+nNXhtSPSyMVf3+UDMp92l+IgeVTSls6ApcQA9tJp8F8+fuiRnu22ZrCXyEGjt4l8irf022KnHItfXBI8fn9clNXj3Od9bZ4WbsY8KLoajaQKu/pILt0vDDl5uKnXTm3+T3EwPJZeltqhUuIge0o2Ckjhxb58vdFjZZVxrKVppPLoYsBfzfFI4G/bSlbifi80+lf28q46bHBmsWAz8t97JVN8kobzG2HS8LXEYtJOTKdMm6q5xADy2fJbakTLiEGtqNg5wRDDTi5wa5G+6dmawp/HbIYkP+ok6e6Mk21+GjfUAYNFtw9/rArd1s9rVUMqFzM+vyxy29u+ZaKr+cPOv93CYIQA8tnqW1pI1xCDGxHwX5p22DEl78varTcAWBrCn8dqhhQR8k79WzqQxlKv0vswnf2HNpCudsEwRrFgMrEWzzvcf7IifFSUH2x0p8Fkb78nhADy2eJbWkrXEIMbEfBfqWBgy6osT/XbE3hr0MUA+ogeW+bnQK9b9eKFzrMglD+dMHZ2sSAynOPpq6+OLBMpeEH0K79SEIMLJ+ltaVecAkxsB01GJ7danFazqAL6shY4IattJEP4dDEgHzGnuN6xTOnMxwDftWgTJrUZwp/Bz6TUw99wJ5iiO108YOfIViTGFBZHubyt7R61mfmqGf1rY9P/AEhBpbPktpSb7iEGNiOysb2n76yc1DnzApxbIUYyEP+Ym95lXHODoc0NBgMTUcDuGzk1E0XEqO/4/xCva1FDChddookP3M/FvCD/lT1nP5/Loo9fn+U+UP1G2Jg+SylLWXBJcTAdtQQ72tlzmmAQt9hNbS3OYZDEQPyFScIkl/dlaXlGYs69Tbb/P0TTV292w6lYUfDF9qgzGtunHTH/gAcgPORpq6+0GJDdsYOcBIEnLIn/6xBDKgMv+LKMMZPXVC/XfX8VVsX9A47R4I1PtQv9cwCRv7N3//SXjP2u1p6uuz3RbHI73r1EP8sXQyM3YEwJS1DDqmtXSHhv8+2lA2XEAPbGdvRzuWvQxAD8j2LqpTnnDL2QXeH/m+ftU7/CXZU7XU6jqptgzccvt0OK0HAcOztBS1xM2awk60HWpqXtJ9DY1T52FcHpnp+rMv/UN90QR2n9cy6E1735Q6cQ3I4wZJBLc1fG5ewRazfY8/4EQ0fSOxThqExq+8Sn2ywRJo6YGipYkCvfQZxNsEqUYN5q5U5pwGCGiF3dHpnfMpGuFYxoJjibAF8J8WdlmMo6QwDHRmHynC+vd75boO6I2+6Ixfpor4UTpr7eXsDwsfQkMFCAwWDJo+vlEaJYkBCgDtg5T3XH5tI/cvMDX4irthVNM2PaKtn/r2p7SIE2QGT5/3MHmzKRx8U8//Y1NU1XXwtSQwIbFF2FvcSk/wcAuKKk/+eOaCMoDaNsMTO7VvS2AVxauHKUEV+m/PVkAbNT6bQdAc3RYCsWQyok7puU1dV4sexaCDVv99pd9hXacmDHwD6+ofPpQNJ+hm2G2Yxqb+TGtrp/Z2JF9LRqYWliAGlw179lH/IgNlFKvY43IcZJnXSPg9T1HObzxgUEZj+sVFuPevzb3PxdM4AW3OLgak5zfKbG8vyCRuRpTaDDriEGNgMDY9G76epU19sQ9/hWTM2p2qAaxUD6mTptDmH3ud1LKkI4GAgXx/EMczhC4kLb5vz7nkU4c9vzxE96ihfZPaenPy9L/sQA/I7x+mysVJu2Tfh6/kNNgvg09bgPXU9K3ZTAcjjB8SfXpPMneVSff6y2aNMaTm3sQsxIHE0Bh6/8PMXkrL3RT7hrSPs8GglTWMXTB1bs8IlxMBmVC4WjPlAy0HB/CSzlXYUQ1mrGJB/zkr8NwY/G8DA85CkHnbdeNMB46pNXf2mq7+cOFNbZEGh7hhzB9VdiwF8rU6TO17SzilzF15QfLipq3u2pLnreva+vL4tQlR++5ZZ5WKBI4JgyE6ouxADU6B2wSM18pvb/uVTjrTGztyxvAq4hBjohk4DThjxiAAUnCxEw+5UvlqjGJBv7m95y+0I2vB3YRwUxZ1omt6+wOdeFPC8lDcWyCv107c++36ui12LAZX5TEt3qnrW7xwVTrsgjXRA3gep+GOg0mt4U5S9DyEGgk64hBjoRkH5GCtrblCCGuDn3DPpqQbdtYkBOibywEIp4jJ3KrUNlZEFiGxio7Smmp2ZCi8K2Pb62ZZvf6e7DeKz72dTdikGZPt2lu4UCwZVz7QDPxuwtHr2wuRf2Vklyn8fH4zxV4iBoBMuIQbaoXOmofA6GQo+p1P2qJG/xuxO2fjWJgYUQ69L8jcUfZ/n8T5Op6yDqfHtiEWN6giHxF4OuxIDalcspH2vpTm2bPLR39gbG6TDgLLveN6EFylPtPxTBzntN5cQA0EnXEIMtKOA/MUkwHJRILMy1tudgjWJAcXPTyZ5G4q+z7PV65ntKX0/J36W4PtdGx07aG5iV2JAdrWx0Nh6Vvs6t+cRwEvCzxKwH4VmwnLacA4hBoJOuIQYOI6mq1nUxSA7dLpa32EFMZvQYHvKAXctYkB3i7zzze5vQ2dh0nJxJOx3WBqlDBAe3lnnJ+9Jzy0IdiEG1K6+0wakoe1KaJDglUFtCDVHvufECz8ebxC7Y/3SRYiBoBMuIQaOo2B8WRJcuegRAc8FsTe1j9YiBuSXMyw/uY3fo7hkT4eShYCQIGBh4Zd3MFDMKQZkk62bSWtMPSt2z2vq6nJmd4kDW19Uz/dyvpm6nkMMBJ1wCTFwFDVK7YOfG4htPtLmF1P7aA1iQHeLzJzUIwc7zSgQ02zqg/2ShYBQTP6oq7ehPupibjEge9injsbMcOi7bLbEIjxvv2RUz0Pfr99GiIGgEy4hBi5GQcgWll8Z2elqUGPTHOzOMdCuQQwobtiQhbzkNnxBufXdU83mGoSA0EDh9+5PfTCGucWABp0/s3SGzraRT77LgHYzszl1XveJ6vm5Vt4p6znEQNAJlxADF6EAZPvbTyVlHIICkpMOvf0pKV0MkB6w1fPnLe85+W8rCzvwYXsOf+8T/2z5lUmZp2BOMSBbDN7keYp2xcwdNtdYz/iLXfi038QYf3lCDASdcAkxcHHwser8o0n5hqBZAU4wo1Fr0EvTHUvpYkB+/yXLR26jT8vBwTDYJBZ3XZZdoEcqiCdelxwjnlJ2IQY41Y80xtYzu4Fib21CQGiA5lEXOw6OmaH0hBgIOuFyyGLAv9rDgSKaERh7x6Xvc54BtufqtEoWAxJIbLCjM9CHCDBNG7Op0E3M9hI7uKlQLP1EUodjmUsMqC4YfL40QsAoPji9DzFE7BxCPbP1MOWfop5DDASdcDlEMeCnXIE9AFgj4Ms1FAXiW3bQYZUsBhQvHCbi85KLvvc0szeX8FoS8h0HX43xnWcuMaD6GLvWQWVkIyZvd634xwXvHyGWPSEGgk64HJIYIPB9J8JJYnp90JdpKP4uVavZ52xsJYsB+YWdGclzboMHPY5hRgcfaBo9TWttyHfMhOC3sXELc4kBCe/3mf0heVWcnm/5gkOoZ9UBg5r3w1BCDASdcFmzGNCdOcHlg56dyjg2lvMCFDw5g2gXCtrTLZ25fVKqGFBdXMM6ptx8p/mn08De2u8WPYqtF5oPcjvMlDnEgGywaRK2hwgB/727JnYPAQmfKU52DDEQdMJlrBjgnHACal9nRqcQSOngL77Ljnn9uCvHmMblkR0aLemTl7kH11LFgBr7z1n6uY0dNCvAjoWXtbzvKv9LQLMgNzT/5dR7G3OIAdUzRzNje0g9K0bfbrba2vWaUT38UOKPIYQYCDrhMlYM3Do1uiA4DIWpVILq9bYyV/mfajYANDCxuEm73u2ikZUqBuSbNyT5yEEdxOPN1iHNCgh1cnrVMLfT9EwtBhRL3CR8yGwPmRlQbNzD7B1iPWt2kz1LhvoRQgwEnXAZKwZYfHeSiYJb7JHvtcp/UFNXT23q6lVNXX2kJd9T3EV5sEXw4Y87m2N3FXwligGlwbkPnNmQm2f/eWL3hAOcFRCafbqL+WPoIOF9OpUY0PdvabZz6xhUng+bsD/Uetbg+BDzR+7gKEIMBJ1wGSoGSoJgmnImQGBPgbqPVc4ligE1TF679HnIQT7nebm3eWhocOTum9MZ8clQQTC1GFA7YOYGu7kduv8OJxx6m4eG2iVbL6u/zmnnIsRA0AmXsWJAqn8JEAQEjgb/oR1jH5Qevz/aHLrrzqpEMSAfPcfSzm3ooHrlzAfyfMiNXf48c4Q/QXEzlRjQIMOJgtjNFX1q05SHtT7e5iGi+mDDpSH+lE/5GWIgOAaXsWLgEKFRaUDalxCAEsUAadABXWBp5wo2lY9FoDq2dhf5XipTTMd7v04hBnxcVon9vig2tXDwkOsY6F/wwZjNpkIMBJ1wCTGQh2+EDzVH7kMIQGliQB3P1e043tz8gjqGPzBb0dAvYuxCvSnFgL475pVC1fPjzNa+2thSUNtkjcwXkjrrS4iBoBMuIQb6o6DEZ3c3J+6zkypNDKhR8r446Q4ZJJRn1hyQ3336fynIr79vvsntPGFKMaA6edjI/ACLg8fmZy1o4D7HfJQ7OxBiIOiES4iB7TBoaeBievum5sB9D0SliQH5i7s90s1t5L4zY3YBW0vszHaN/HqfpF5zmEMMPN9s5taz2tqFTV1dymzNHZslIL/+6kC/hhgIOuESYqAbGo8PRBa9Xc6ct4QAK00MyGcvsnRzG7kGiXdZXufObymoQz/R1WlOHPjPTyEGVC/nmc1ccaLPv3yCvKyJdGYt168hBoJOuIQYOE4qAjgo5BTnuKU0oNLEgOxz1LBPvy+qE6bDsbPvmZmlIL/yLj4nQOKj3EcwU4kB5YVdIXUKaE5MQqwXaEf9Dtt4D1lzE2Ig6IRLiIGLoQP1gff5pq7OSGYD5h4wcyhJDEw5SOx74eYSUac+dFfHqcSA8nFdV1+59exfHR2Tl7WhNkTcfzDxVR9CDASdcDl0MUADIXh8o6qbunpWU1fXdM5aYkCVJAbU6XBSpLaFzskrqI5ONltLrJN9oQ70t81HuR3oVGJA32NHUF9nfVE+yD+CAltLHLD2hXwx5PjqEANBJ1wOTQzQIDQDkDYktj19ojtfAJY2G+ApSQyoQfI+fG4+/eept+uYrSV2ZPtCHejDnZ9SH25iKjGgfNzL7KVtbBvKxydjH4lW5N9nm59y6jnEQNAJl7WJAQJeMOgTGAQTtN2lfLapqz9p6upHXecDBNASG4qnRDHA2gufdl9Urs80dXV5szVnfktD/uWV1zH+nUoMPMLsDe3I32l2oo6PIv8+ZoB/QwwEnXBZmxjYBgtv3m3KmmC5SuIUAnGJDaSNksSAGvj9k7T7IiH3Hlc/c+a3NNTh3S7xV1+mFgNDt0dWXLx2ZD7Wivx738RffQgxEHTCZY1igGfS3PFzeMu5TV29oKmrx9qZ4P4RgCBYlvw4oIsSxcDYO0bqEztL7MT2ifxxAycEcmJhajEw9OwJfT52mGxH/hjyemGIgaATLkPFgDqcBzR1dUPbiOfGC4BDTdiQ5souqNrg/0oUAJ4SxcDplubQBv5nZica+FHUqSN2x7x2NlYM6Htnmb3cetbnf8PsbGrDh4j8e1vzU84MUIiBoBMuY8XArVOjC4MBjuDS4E/wzzno7ZISxcBTLc2hDZwNi7ATDfwoqrtvtbdh8FVOLEwtBtgwyNdbXxQXvNKLnRADR5F/T0rqrQ8hBoJOuIwVA3e0gPom+7kU6BznHNyWQIli4BmWZm4D1+efZ3aigR9FdXfFgbEwtRh4hdkbKgZ+2eyEGDgKfRs/v9v5tm89hxgIOuEyVgx8nxkLh++eEsUA07+kmdvA9XntPhjxdpSxsTCVGNDg8mazN1QM8IokdkIMHEX+5XFoiIF2QgwMgEuIgXIZOwCEGFgPY2NhajHwOrM3VAzw6hx2QgwcJcTAdkIMDIBLiIFyGTsAlCgGOAkPOxFvR1HdsXD2c+arnFiYSgzoe2PXDLDQFDshBo4i/7JgmzobUschBoJjcAkxUC4lioGhx68qr2ebnYi3o6hTp5Ons8dXObEwtRh4aVJvfVFc/JrZCTFwFPn3Vkm99SHEQNAJlxAD5VKiGGC/B9Ic2sDZkx07S+zE9smY6WP/2anEAAs9sZdbz/o8ZyxgJ8TAUeTfu5if4tXC44QYGACXEAPlUqIYOM3SHNrAd5HXElH741Vf/JQTB/7zY8XA2MdBqucXj8zHWpF/7534qw8hBoJOuIQYKJeSxIDi455J2n1RvH3IXmPF1pz5LQ35lw5wiH+nFgO/ZPaGduS8jYCdJQ5W+0T+fdQA/4YYCDrhEmKgXEoUA8SLj5++qFxsqPMtZmvO/JbG2A50ajHwwIH5UFy81w1UUc8XI//GqYXdhBgYAJcQA+VSkhhQp8NmKYqdnLzyWXGjxGZwcQfKs3b8lduBTiUG9L0he+f7fBDPVzJbc8ZlaSjmWTuT698QA0EnXEIMlEtJYkC2OSXy8wPy6vN7qtmKmLsYdepvSnzVl6nFwE2ceEvT2oQXfZw1gq0lDlj7QG2Ix2QfNn/lzLCFGAg64RJioFxKFAPEyfuSGOqLOoXHm61YaX4R8u2lm7r6+EDfTiUGlJehZySA4pL1JWPysjY0cF/LTmbN9W2IgaATLiEGyqUkMQCKkdck6fdFn39ZYu/QUYfOnbS/s079t4mpxQDff4/ZzBUm6vzPNFsh+i5CfmBmDP/ktp8QA0EnXEIMlEtpYkCN/Nct3dxGHm8UtCO/PmigX2EqMeC/O/SwIn3+jWZniQPWPlA9P8X8k1vPIQaCTriEGCiXUsXATyXp90V3vHyPhYjYWmJntmvU9jjeGT/ldp7yLT+nEAOq5ycOzI/yUllsY2vu2CwB+eA888+Q9sPPEAPBMbiEGCiX0sSAOh7eBiB+cvIq1DGweRH5PfQpZL9e4BPmm9xpeZhSDOi7p4zIj75z8gT5WQNqO9ds6uorSZ31JcRA0AmXEAPlUpoYkP1LNnX1sSSO+qI8v9JsHXrcUX78yqA5xJ9iSjGgAebqTV19ObHfFw0ATzNbhy76KD/1PMWjoBADwTG4hBgol9LEAChOhp5qp/KxUp0V69jaRb6Xivz5HPNLbseZ+nUKMQDUCZxvdnNFij7PmycaCNM0DgkN2q83v+S2GwgxEHTCJcRAuZQoBtTQH2Jp5zZ0n+/7JjYPDdXX5Zq6+pT5JHfQFVOLAdXJs8z2kHpWWW5rZR2bp1LRgH1te0SAP3PauQgxEHTCJcRAuZQoBtT5nGjp5+Q3zfehrzZXp/mTiV+GMLUY0Pd/yOwOESkaBH43sXloqJ5/JfFLLiEGgk64hBgolxLFAJAOndAFSSzlQDnJ/w0O+K5RHfm5SX0OYWoxoFi6YlNX/5ik0Rd9nrcKruziJk1rzehxCwtEh66zSf0ZYiA4BpcQA+VSqhhQY2dTGdLPbez+Ozwrx9ahxZ/Ke3vzw9ABQkwtBrwNNoka+qhA33m42Tq0R0Iq7/3MD1MIvkMRA7FteQZcQgyUS6liQLFyc4ujnDwLvgNfaOrqagd41ygfvi6py6HMIQbUqQ89thoUHx9p6upSVse7itN9o5j+5qau3m9+GCP6Dk0M3N3sTBHLq4dLiIFyKVUMgKY/35HkJQd1Er9lNg8lBlXOO1j5xwwQYg4xoHi6fFNXn07SyUGx8VCzdyizAyqnjoMe0kY8pYkBZoPI71Ax8O8Te8EGuIQYKJeSxYAa6MMsD7kNHnSnxArr77L8rz0OVUYYI6RS5hADoHoeerQyaHaANyY41pgBbImD2JSojKy5YDOpsbMCUJoYGLqngj7PG0veXrABLiEGyqVkMaC02CuAI43Jd07e0zJw+BH21h6H6th+Nin/WOYSA7JzU+szhg5oKievKmJv7R28ykd5ffnHUJoY+HHLb27ZJQbYDtvbCzbAJcRAuZQsBkAx8zuWj9w7gLQc907srg113GxJy6ZLQ9dbtDGXGADl+w2WRm7nLvgeZb6d2Zsyj0tC5aKclHeov1JKEQMq/50sv7kCUv3I8xN7wQa4hBgol9LFgBaDMcX/tRGDm6ZQeQWNLXBlO02vZPCT7nDelNTfFMwpBmTrByyNoflWn8OuhJdZ6WJCPR5gI6kPJuUeS2ligNmkITOGii9eucXOEsu4OLiEGCiX0sUAKG5eaHkZOztwjjV+7O6jPHOhI5uHngS4jTnFAGiQI9ZIZ6gg0PdeYHbll7UgwXfWSD+1UYoYUJ6u2tTVF5O890GfZX8L1lxga019wSxwCTFQLmsRA6TLkcQMcENnB0AD5G+a7bU8K1Q5eFXKl3NK5hYDKoN2JBwzyKn8vHqGzbUIApXjF5NyTkUpYkD9EDEzdHbEj0/YmzqeVweXEAPlsgYxAIqd/2z5GdMJ6ruPNJulDxTKP/vz04mPEUubmFsMgAYeZm9Ia6ggIK/6rt4lX0s9a2tp4njqei5FDIDy9VrLc26sqB94utlZy43BbHAJMVAuGryHbvm6FDGgZ7/fbm8WEFu5dwLCDxQPMPt0BPsq2xjUgZ3k6neoX7axCzEgm6RBOainnHhN84uNrzZ1dVezW6ogUL4pBz6ZW/CVIAYU+0+yPOfeIKidXGhbOdP+S+wDctEjUvwn+PfWeuYSYqBcFNwE+98n9dIHfZYFWaq/fTUYpf8Llqfcxu/xgkAb1UhwpOkuFXWGt9qBEIBdiAGQXQ4fIr0x9Sx/IAh+xOyWJPzIp+r5blYOiZy0rFNQkhhQnIw56Ep9wIPN1ppnB/DXtrjX45LWz3EJMVAuqlS2K/1QUi99UOdADHxLYnPXKFBpsFNspuM7Ve4ulM7S41TKnt9/2LZbpgw59TqEXYkBLSRk86ApNtPRd/mpTl+xlKa9JHynfJrz/xwzAqIkMSDfsA8Jr9H6/PdFMyzE2Vo3q0rLcy07oOkRTV09zn4iNK+z5XshBlbEO5N66Ys+f+cFdKJKm1eKuEsaM40MfobgpXbyHfaXevfo71y0iAxy6nSov3YlBkC26bRIc8zsAJB35Z9NehDH2F9iPfvZAH4+w/KtgSstWxu+vDmUJAZAeeP8Dd+Wc/DtH1vE3pLLnINvoz9m+3h8ucUHQH/61qau7uPKf6SNcwkxUDbyOzvwUR+5DUYd8UvMzr6fu6qjfHSSvzHIBiuT2cjEp7WEwcJ3UKybONvymzNAjGWXYgBk//cs3bH17AeLtzd1dROX1pLqWb9z9PbbLL9jRW9fShMD6gvGns2g7z0tsb2EmBiKYun6bt8RX17ak0j9xv4LvL3l7YQYWAFqMLxOR30M6VSpSwLmjmaLO6t9PmNXmV49okwpvkGwT/63JentulPULIxPl4NV2H8/zW8f1B7/YeDAsmsxoPKzedBfW9q5ZW5DscId0hm2eY/S3McAoHIq3UvYrI/en8+Jbc0IUNfUc/r/2yhNDMhntFUeFQydEQHF1h+5vQeAmPD1UwJqm//WNlqjXBr0u/yjuFG8sVCb73/dHr+EGCgbDZxDD/UANTI6GF5h8/bpLKjblDQfU0LDBKb1P5zE2xj8nTaDLq8fXsGlq7LN2THgT/84AGiUXt3nDoqq8ydYR6c23dUxtLFrMQAaiNiBkjyrw0rzlou38YGmru5vg7DSnbuesdtWzzy7fZfL29B6Zs/+67m/963n0sQAKA5/P/HBEORv1lexdfklk7Qk3Ki3MczZdlRftNMhgtJ/nvVIN5NdLiEGykbBcfORylnf4wTApzR1dSP37HUfKJ5YP0DQTzVQgO+E/66pq8e7bYyFOnMNGkMGDg0K6mBS+2zPq9kP5Su3/lSWt5hd7oQ/Z3/LsbUPMQBK5xRXnpx8d4EN30n+jZ1ip4WyPn1fz2n++rCpnnnT5yeauvpzl5chZVRZtPMi08NqD31tlSwGbmx+G9sH+LaPUPy1pq6+xxYYpmkvDcUZR4LrJilXUKZ+wAf/tLU3CYQYKBt1YKjcjyV1k4vvVPj9b5u6erNt/OFhAFNnMrQD7YM6VlbVSwwMLVsK9nxDoh282DaxuUpLXiDnrqGrkz2xqavHNHX17g156Yt88WlXH+R9yAZU+xIDoHpmsCYPDHw5ed8EPvK+ZfbruU1d3cU61TQv0Lee+VxbPdMmEOcMNLQhn5ch8av8EzM6k4Fnvvp7X1+VKAZAsagty4e0FU9bPXzW1pq8vKmr5zR19eSmrv5TJmfa93R08tTID6RDnnNnBFL0fdZnxWOClSDf/0HLHVEufQcmLUCZuzPRQMHzdNIdcle1iXSwgM80dfVK2/Pg9vZ6U5qvPrAY8zvsrvepTV39ZZJWW9p9kTjigCfubJTm0N0o9ykGQPV8uuVjSkEAbb5mb44X2SuJtxhxd8gjiOs2dXUPW7vzV0k6Y+5o9T0Gq+90afJo5VDEAHlEYPHa3Jcm7APw7dRxBu+3fE95oyRbiH1m/sjz2HxTfmx8lBlFjIcYKB/5ngWAvm7GoMGGhie0SIXXVJimJM1ddCYaKNhRkLwpiNM8j0EiKB0wgMU2dPAIhN+yZ/NsZsRrOmwfC/dt6urnbDBjhTyvQ/H2Ah1vag8/jqkjL9h+ynyjt0BKFQN0dqpnHlORlzk6aux1+Z/Nndjj4k/tlb/HNnX1H+z5sur5fnYmAgdG8Rz7jU1dfcREWWqvK52+KM55dCfBp3o+JDEAisdHWRnG3PC04ds/todAPfHzv1tepxQDahv0M+S3rZ8agmLiVIyHGFgHBB4dBSuz/WAxJQocbNMZke6uOhM1BhaDKR9jOtpNyH807L4d7SZkawoR4+v2Yc436nhKFQPgBYFmCPDZXPUssbvEela5scN+DPgE36i9HZoYIDaISX4iwCgHvk7LuE9UH3Ns76528Tyrx6nKTp6x9wyMhxhYB/I/d6vUy1TB4tmnGAA1iFNtupC8zFHOFMrtBw6hOwmR/t8Ug4LHCwF2F/M+WYMYAHX6/M7si/Kncs/JUupZ9uCe5gvV86GKAdDjAo421vbru4iLvigvc4gB1RMLhX1aY9E4/hqMhxhYDwQM9TDFdr5t7FsMgDpF9uznTQDyswtBsG/8gONnBOSXtYgB4YUfj2nI2yHUs9osU868iuh9AYcsBkBxyStx2qZ46n5uKHOKAdli3ZFPaywax/8C4yEG1oPqgFPudNfSt6PowxLEAKhz5A7hv7i8zTWdvG/U8Fmrca/EB2JtYgBURnbr09sXuhNP878GJHZYwKp+Na3nQxcDoNhkHYVeo12CUNyFGGA9gk9rLGpLb8J4iIF1oXpgkRP1w8Kmvp3FNpYiBkDlpJHwfFmNg05hqvLuG8qhTo6jWLWILB0g5Ad+rkkMgPLBK3U66RDWWs9sSsSGQpS5rZ5DDFyEfMM+JHrnft8xMacYUDt4maUxlfjRDePzMR5iYH2ooTzT6miqRrIkMQB6hsjvtxu5u9vS8Pnn3AnOLKCcbQMErFUMgI8xps5Zvd/mpxLx+efV4MtaObv8H2LgYuQjtivmTR+Vc6r+Lpc5xYDa/dRvU2gcfzDGQwysD78Ii00wVGdjA2hpYkCoobDxEgvr9CxRed1HxzAULWDjdzpt9rFXOTe1sTWLAfAxzX4ACF3FM3kvTRRQz+pDeSzAPhoq66Y2FWLgKD5OeQ2U/RhUXuJjl4+U5hQDab33rfNNYAPQANfAeIiBdUIgKoB4HU+LsNRxDgmmpYoB8PF3bbvL8h3Bvu4W+uJFALAWgi1YKY+vyy7WLgaEzxdrY/wd4ZjY3hVpPbOr3jVc2bYNIOmggI2+5V2jGADfPq5me0T4GwJ8vgthMKcYAJXxFZbO2Js7ff8PsYvhEAPrRvXCDmkcU+zrkOAlINSBbutUliwGgMbnp9EZLNhhzm8IQ96XMmBo8PKDw3vcIkHoeiyQcihiAPwsAdAH6Qhvoc4/xwdzoXr2gxFnFbAlssrQ198hBrrxPrymbdurN448vt9TjPT14SbmFgMSize0Pm1MP6aY5HRPbp6+kQS4Y9SUVQ5qbEeOQQwWia+b29hds59OS0nrWqjxEIhLFAOCPPky03iYVmYPf19OL4RSH8wFaan9+L+/r6mrn7WDbVSGHN96McBOer6++qDPIqCwU0J7Tn3EiZvc5fi7QthXPWvQ8X9nNTgHF3WVYRteDNAOc+pZn+PgrzWKAUiFImsw2A6c3SL9ORFdqH0OQfXBGQfKS5q/sahs7HZKfocsEOfzukE6TXa5kPn0wzmcnGQyWCZpp8OiGzY0ebZ1UBzpi0pM67eLXZ1NMIa0zJxYx5bGb7DX9Hx5aAfp3UJa5iGoc8Gu7hwEf3+9HUnrj1Md0pbU8fA8PS1bDrcckYd9QV59PXMCJedKENdp/zZ3Pcu2/z/uxNni+K4t+U7Lsg2Vk/aX5iEHndK55PY7BsqV+pdTWG/S1NVPN3X1LOsHOEeAmbQxbSaFXWBJbw4xACoXB2Epzb6PQb0o5vtft8cv32t72udyB/vJnQh25ip4MC1tjQRQ0Byqw2YevMKW1revc37yqhffK6He28rMYxMWHL3KFnCljUb4gdzfBdCgPPq7/2xb4+Tv77TXITkm2ueJPI71J48VVH+qrz7oszrJb2w+9gH+S+uZPQpYhPmmlhkDkQq23HpO7QGDy7lNXT3SpmHTfKZ574vqhfbn22Nan23oc8zmSnyWWM85aKagy+f8HQHNIUi8pshmZn39maLv6VHbnKg83NlrN1b1Lz52fbzqM2xoxavn3s4/iYHgMFEjYfBYe4cgKGdbeekMeO7MUZ68x8tz+66BIxfW5Fxg09c/4x6v+DxNIQKCi0H8ta21OKGpqx9s6uoMW3jIQVJfaKmzIbD5DTt/shcCBxulAqBNkAa7hTam2IDSZ0UUT/Qp9C/b1v8xQ/UnbmHykXjUH8YQndg6UENJ67eL0utdnUJbh8DfmUblDopXvjih7rk2i/A22w3vAzbFCDzv527/HFuk+XR7/n8nm23pSqPt71OQ1lUOpddryqZ65u6YY4F51PkgW3DGeppX2yMGRFxazwz4HJRzlr22i8AjTrQPhEfisy3tsfg73iGk9g4V/Jjb9/UhTWcuvOhltpM7/rNdH6XTVpkd06NdOJbH/w8JNmd5wY6CGgAAAABJRU5ErkJggg==';
@@ -6447,12 +6449,13 @@ function ModuloCalidad({ obra, onSave }) {
   );
 }
 
-// ─── Materiales: contenedor con dos sub-apartados ─────────────────────────────
+// ─── Materiales: contenedor con sub-apartados ─────────────────────────────────
 function ModuloMateriales({ obra, onSave }) {
-  const [sub, setSub] = useState('pendientes'); // pendientes | seguimiento
+  const [sub, setSub] = useState('pendientes'); // pendientes | seguimiento | detalle
   const subTabs = [
     { id: 'pendientes',  label: 'Materiales pendientes' },
     { id: 'seguimiento', label: 'Seguimiento CQ' },
+    { id: 'detalle',     label: 'Materiales CQ' },
   ];
   return (
     <div>
@@ -6465,6 +6468,7 @@ function ModuloMateriales({ obra, onSave }) {
       </div>
       {sub === 'pendientes'  && <MaterialesPendientes obra={obra} onSave={onSave} />}
       {sub === 'seguimiento' && <SeguimientoCQ obra={obra} onSave={onSave} />}
+      {sub === 'detalle'     && <MaterialesCQDetalle obra={obra} onSave={onSave} />}
     </div>
   );
 }
@@ -6808,6 +6812,446 @@ function SeguimientoCQ({ obra, onSave }) {
         style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', padding: '10px', borderRadius: 9, border: '1.5px dashed #E0DFD9', background: 'transparent', cursor: 'pointer', fontSize: 12.5, color: '#8A8A85', fontWeight: 500, marginTop: 8 }}>
         <span style={{ fontSize: 14, lineHeight: 1, color: '#C5C4BE' }}>+</span> Añadir capítulo
       </button>
+
+      {confirmacion && <ConfirmMini titulo={confirmacion.titulo} texto={confirmacion.texto} onSi={confirmacion.onSi} onNo={() => setConfirmacion(null)} />}
+    </div>
+  );
+}
+
+// ─── Materiales CQ detallado: capítulo → PR_XXXX → material → documentos ─────
+// Modelo basado en el Excel _Seguiment_CQ.xlsm (columnas D-R). Vive en obra.materialesCQ,
+// dentro del mismo módulo 'calidad' que materiales/seguimientoCQ (sin tabla nueva en Supabase).
+const DOCS_CQ = [
+  { key: 'D', label: 'Cambio de material (aprobación DF)' },
+  { key: 'E', label: 'Carta de trazabilidad' },
+  { key: 'F', label: 'Certificado de garantía del fabricante' },
+  { key: 'G', label: 'Ficha técnica' },
+  { key: 'H', label: 'Declaración de prestaciones (DdP) / conformidad' },
+  { key: 'I', label: 'Marcado CE' },
+  { key: 'J', label: 'Control de producción en fábrica (CPF)' },
+  { key: 'K', label: 'DIT / DAU' },
+  { key: 'L', label: 'Sello / marca de conformidad' },
+  { key: 'M', label: 'CCRR (reacción al fuego)' },
+  { key: 'N', label: 'Homologación' },
+  { key: 'O', label: 'AENOR' },
+  { key: 'P', label: 'Certificado de origen / especificaciones técnicas' },
+  { key: 'Q', label: 'LEED' },
+  { key: 'R', label: 'Ensayos' },
+];
+
+const ESTADOS_DOC_CQ = {
+  '': { label: 'No aplica',               bg: '#F2F1ED', color: '#A5A5A0', dot: '#D8D7D1' },
+  F:  { label: 'Falta',                   bg: '#FDECEC', color: '#8A1F1F', dot: '#E24B4A' },
+  P:  { label: 'Recibido, pte. validar',  bg: '#FEF3DB', color: '#7C4A00', dot: '#D48A0C' },
+  X:  { label: 'Aprobado',                bg: '#E8F5E0', color: '#2D5E10', dot: '#52A124' },
+  C:  { label: 'Caducado',                bg: '#F3E6F7', color: '#5B2A73', dot: '#9B5FBD' },
+  V:  { label: 'Voluntario',              bg: '#EDEDEC', color: '#5A5A56', dot: '#9B9B97' },
+};
+
+// Perfil de documentos exigibles por proceso (PR_XXXX), derivado una vez de Excels reales
+// ya rellenados (ver scripts/derivar-perfiles-cq.mjs) — no es IA, es estadística sobre datos
+// históricos: qué columnas se marcan casi siempre para cada proceso, para no empezar las 15
+// casillas en blanco en cada material nuevo. `getDefaultSeguimientoCQ` es anterior y distinto.
+const PERFILES_PROCESO_CQ = perfilesProcesoCQData?.perfiles || {};
+
+function nuevoMaterialCQ(numero, codigoProceso) {
+  const docs = {};
+  const perfil = codigoProceso ? PERFILES_PROCESO_CQ[codigoProceso]?.docs : null;
+  DOCS_CQ.forEach(d => { docs[d.key] = perfil?.[d.key] || ''; });
+  return { id: uid(), numero: numero || '', nombre: 'Nuevo material', docs, comentarios: '', pctCertificado: null };
+}
+function nuevoPrCQ() {
+  return { id: uid(), codigo: '', titulo: 'Nuevo proceso', materiales: [nuevoMaterialCQ()] };
+}
+function nuevoCapituloCQ() {
+  return { id: uid(), codigo: '', titulo: 'NUEVO CAPÍTULO', prs: [nuevoPrCQ()] };
+}
+function resumenMaterialCQ(m) {
+  const vals = DOCS_CQ.map(d => m.docs?.[d.key] || '');
+  return {
+    f: vals.filter(v => v === 'F').length,
+    p: vals.filter(v => v === 'P').length,
+    c: vals.filter(v => v === 'C').length,
+    x: vals.filter(v => v === 'X').length,
+  };
+}
+function resumenCapituloCQ(c) {
+  const mats = c.prs.flatMap(p => p.materiales);
+  const r = { total: mats.length, f: 0, p: 0, c: 0, x: 0 };
+  mats.forEach(m => { const rm = resumenMaterialCQ(m); r.f += rm.f; r.p += rm.p; r.c += rm.c; r.x += rm.x; });
+  return r;
+}
+
+// ── Importación del Excel real _Seguiment_CQ.xlsm ─────────────────────────────
+// Estructura verificada contra un archivo real (2224N MONTESA): una pestaña por capítulo
+// ("17. SANEAMIENTO"...), datos desde la fila 7, cabeceras de proceso "PR_XXXX: TÍTULO" en
+// la columna A, materiales "XXXX.n" en A + nombre en B, documentos D-R (15 columnas, mismo
+// orden que DOCS_CQ) y comentarios en S. Las filas de cabecera de proyecto (merge en A, resto
+// null) nunca tienen nombre en B, así que quedan descartadas solas.
+function parseExcelCQ(uint8) {
+  const wb = XLSX.read(uint8, { type: 'array' });
+  const sheetsCapitulo = wb.SheetNames.filter(n => /^\d{2}\.\s*.+/.test(n));
+  const capitulos = [];
+  const noReconocidas = []; // filas con contenido en A que no son ni cabecera de proyecto conocida,
+  // ni "PR_XXXX", ni un código de material — para avisar si un Excel tiene un formato distinto
+  // y evitar perder materiales en silencio (visto en el revisor: numeración con otro patrón).
+  const CABECERAS_CONOCIDAS = /^(nº|portada|proyecto|direcci[oó]n|promotor|control de recepci[oó]n)\s*:?/i;
+  for (const sheetName of sheetsCapitulo) {
+    const mSheet = sheetName.match(/^(\d{2})\.\s*(.+)$/);
+    const cap = { id: uid(), codigo: mSheet ? mSheet[1] : '', titulo: (mSheet ? mSheet[2] : sheetName).trim(), prs: [] };
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null });
+    let prActual = null;
+    for (const row of rows) {
+      const a = row[0] != null ? String(row[0]).trim() : '';
+      const b = row[1] != null ? String(row[1]).trim() : '';
+      if (!a) continue;
+      const mPr = a.match(/^PR_([0-9A-Za-z]+)\s*:?\s*(.*)$/i);
+      if (mPr) {
+        prActual = { id: uid(), codigo: mPr[1], titulo: (mPr[2] || '').trim() || mPr[1], materiales: [] };
+        cap.prs.push(prActual);
+        continue;
+      }
+      if (!/^[0-9A-Za-z]{2,6}\.\d{1,3}$/.test(a)) {
+        if (!CABECERAS_CONOCIDAS.test(a)) noReconocidas.push(`${sheetName}: "${a}"${b ? ' / "' + b + '"' : ''}`);
+        continue;
+      }
+      if (!prActual) { prActual = { id: uid(), codigo: '', titulo: 'Sin proceso', materiales: [] }; cap.prs.push(prActual); }
+      const docs = {};
+      DOCS_CQ.forEach((d, idx) => {
+        const v = row[3 + idx];
+        const estado = v != null ? String(v).trim().toUpperCase().slice(0, 1) : '';
+        docs[d.key] = ESTADOS_DOC_CQ[estado] ? estado : '';
+      });
+      const comentarios = row[18] != null ? String(row[18]).trim() : '';
+      // Algunas filas tienen el código reservado pero sin nombre todavía (material pendiente
+      // de definir en el Excel original) — se importan igual, vacías, para no perder la línea.
+      prActual.materiales.push({ id: uid(), numero: a, nombre: b || '', docs, comentarios, pctCertificado: null });
+    }
+    if (cap.prs.some(p => p.materiales.length)) capitulos.push(cap);
+  }
+  return { capitulos, noReconocidas };
+}
+
+function importarExcelCQ(cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsm,.xlsx,.xls';
+  inp.style.position = 'fixed'; inp.style.left = '-9999px';
+  document.body.appendChild(inp);
+  inp.onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const data = new Uint8Array(ev.target.result);
+        const { capitulos, noReconocidas } = parseExcelCQ(data);
+        if (capitulos.length === 0) alert('No se encontraron materiales. ¿Es el Excel de seguimiento de CQ (una pestaña por capítulo)?');
+        else cb(capitulos, f.name, noReconocidas);
+      } catch (err) {
+        alert('No se pudo leer el Excel: ' + err.message);
+      }
+      setTimeout(() => { if (inp.parentNode) document.body.removeChild(inp); }, 100);
+    };
+    r.readAsArrayBuffer(f);
+  };
+  inp.click();
+}
+
+function SegDocCQ({ value, onChange }) {
+  const entries = Object.entries(ESTADOS_DOC_CQ);
+  return (
+    <div style={{ display: 'flex', border: '1px solid #E0DFD9', borderRadius: 7, overflow: 'hidden', flexShrink: 0 }}>
+      {entries.map(([k, v], idx) => (
+        <button key={k || 'na'} type="button" title={v.label} onClick={() => onChange(k)}
+          style={{ padding: '4px 8px', minWidth: 22, border: 'none', borderRight: idx !== entries.length - 1 ? '1px solid #E0DFD9' : 'none',
+            background: value === k ? v.dot : 'transparent', color: value === k ? '#fff' : '#9B9B97',
+            fontSize: 11, cursor: 'pointer', fontWeight: value === k ? 700 : 400 }}>
+          {k || '–'}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ResumenBadgesCQ({ r }) {
+  if (!r.f && !r.p && !r.c && !r.x) return <span style={{ fontSize: 11, color: '#C5C4BE' }}>Sin marcar</span>;
+  return (
+    <span style={{ display: 'flex', gap: 5, flexShrink: 0 }}>
+      {r.f > 0 && <Pill label={`F·${r.f}`} bg={ESTADOS_DOC_CQ.F.bg} color={ESTADOS_DOC_CQ.F.color} />}
+      {r.p > 0 && <Pill label={`P·${r.p}`} bg={ESTADOS_DOC_CQ.P.bg} color={ESTADOS_DOC_CQ.P.color} />}
+      {r.c > 0 && <Pill label={`C·${r.c}`} bg={ESTADOS_DOC_CQ.C.bg} color={ESTADOS_DOC_CQ.C.color} />}
+      {!r.f && !r.p && !r.c && r.x > 0 && <Pill label="Completo" bg={ESTADOS_DOC_CQ.X.bg} color={ESTADOS_DOC_CQ.X.color} />}
+    </span>
+  );
+}
+
+// Catálogo "qué comprobar / normativa aplicable" por proceso, sintetizado una sola vez a
+// partir del texto real del PCQ (ver src/data/catalogoNormativaCQ.json) — no es una llamada
+// de IA en vivo, es texto fijo. Orientativo: no sustituye leer el Plec de Condicions ni el PCQ.
+const CATALOGO_NORMATIVA_CQ = catalogoNormativaCQData?.fichas || {};
+
+function ModalMaterialCQ({ material, codigoProceso, onChange, onClose, onDelete }) {
+  const [m, setM] = useState(material);
+  const [confirmando, setConfirmando] = useState(false);
+  function set(patch) { const nuevo = { ...m, ...patch }; setM(nuevo); onChange(nuevo); }
+  function setDoc(key, estado) { set({ docs: { ...m.docs, [key]: estado } }); }
+  const normativa = codigoProceso ? CATALOGO_NORMATIVA_CQ[codigoProceso] : null;
+  return (
+    <Modal title="Material CQ" onClose={onClose} wide
+      footer={<>
+        <Btn danger onClick={() => setConfirmando(true)}>Eliminar material</Btn>
+        <Btn primary onClick={onClose}>Hecho</Btn>
+      </>}>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+        <input placeholder="Nº (ej. 1711.1)" value={m.numero} onChange={e => set({ numero: e.target.value })} style={{ width: 110, fontSize: 13 }} />
+        <input placeholder="Material o sistema" value={m.nombre} onChange={e => set({ nombre: e.target.value })} style={{ flex: 1, fontSize: 13 }} />
+        <input type="number" min="0" max="100" placeholder="% orig." value={m.pctCertificado ?? ''}
+          onChange={e => set({ pctCertificado: e.target.value === '' ? null : Number(e.target.value) })}
+          title="% certificado a origen" style={{ width: 72, fontSize: 13 }} />
+      </div>
+      {normativa && (
+        <div style={{ background: '#FBF9F3', border: '1px solid #ECE6D2', borderRadius: 9, padding: '10px 12px', marginBottom: 12 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: '#8A6D1F', marginBottom: 4 }}>
+            Qué comprobar — {normativa.titulo} <span style={{ fontWeight: 400, color: '#A5A5A0' }}>(del PCQ, orientativo)</span>
+          </div>
+          <div style={{ fontSize: 12.5, color: '#4A4A46', lineHeight: 1.5 }}>{normativa.resumen}</div>
+        </div>
+      )}
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        {DOCS_CQ.map(d => (
+          <div key={d.key} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 0', borderBottom: '1px solid #F5F4F0' }}>
+            <span style={{ ...{ fontVariantNumeric: 'tabular-nums' }, fontSize: 10.5, fontWeight: 700, color: '#BFBEB9', width: 14, flexShrink: 0 }}>{d.key}</span>
+            <span style={{ flex: 1, fontSize: 12.5, color: '#3A3A36', lineHeight: 1.3 }}>{d.label}</span>
+            <SegDocCQ value={m.docs[d.key] || ''} onChange={v => setDoc(d.key, v)} />
+          </div>
+        ))}
+      </div>
+      <textarea placeholder="Comentarios…" value={m.comentarios} onChange={e => set({ comentarios: e.target.value })}
+        rows={2} style={{ width: '100%', fontSize: 12.5, marginTop: 12, resize: 'vertical' }} />
+      {confirmando && (
+        <ConfirmMini titulo="Eliminar material" texto={`Vas a eliminar "${m.nombre || m.numero || 'este material'}".`}
+          onSi={() => { onDelete(); onClose(); }} onNo={() => setConfirmando(false)} />
+      )}
+    </Modal>
+  );
+}
+
+function MaterialesCQDetalle({ obra, onSave }) {
+  const isMobile = useIsMobile();
+  const NUM = { fontVariantNumeric: 'tabular-nums', letterSpacing: '0.01em' };
+  const capitulos = obra.materialesCQ || [];
+  const [abierto, setAbierto] = useState({});
+  const [confirmacion, setConfirmacion] = useState(null);
+  const [editCap, setEditCap] = useState(null);
+  const [editandoMaterial, setEditandoMaterial] = useState(null); // { capId, prId, matId }
+  const [importado, setImportado] = useState(null); // { capitulos, nombreArchivo }
+
+  function guardar(caps) { onSave({ ...obra, materialesCQ: caps }); }
+
+  function lanzarImportacion() {
+    importarExcelCQ((caps, nombreArchivo, noReconocidas) => setImportado({ capitulos: caps, nombreArchivo, noReconocidas }));
+  }
+  function confirmarImportacion() {
+    guardar(importado.capitulos);
+    setImportado(null);
+  }
+
+  function addCapitulo() {
+    const nuevo = nuevoCapituloCQ();
+    guardar([...capitulos, nuevo]);
+    setAbierto(a => ({ ...a, [nuevo.id]: true }));
+    setEditCap(nuevo.id);
+  }
+  function delCapitulo(capId) { guardar(capitulos.filter(c => c.id !== capId)); setConfirmacion(null); }
+  function setTituloCap(capId, titulo) { guardar(capitulos.map(c => c.id === capId ? { ...c, titulo } : c)); }
+  function setCodigoCap(capId, codigo) { guardar(capitulos.map(c => c.id === capId ? { ...c, codigo } : c)); }
+
+  function addPr(capId) {
+    guardar(capitulos.map(c => c.id !== capId ? c : { ...c, prs: [...c.prs, nuevoPrCQ()] }));
+  }
+  function delPr(capId, prId) {
+    guardar(capitulos.map(c => c.id !== capId ? c : { ...c, prs: c.prs.filter(p => p.id !== prId) }));
+    setConfirmacion(null);
+  }
+  function setPr(capId, prId, patch) {
+    guardar(capitulos.map(c => c.id !== capId ? c : { ...c, prs: c.prs.map(p => p.id === prId ? { ...p, ...patch } : p) }));
+  }
+
+  function addMaterial(capId, prId, pr) {
+    const numero = pr.codigo ? `${pr.codigo}.${pr.materiales.length + 1}` : '';
+    guardar(capitulos.map(c => c.id !== capId ? c : {
+      ...c, prs: c.prs.map(p => p.id !== prId ? p : { ...p, materiales: [...p.materiales, nuevoMaterialCQ(numero, pr.codigo)] }),
+    }));
+  }
+  function delMaterial(capId, prId, matId) {
+    guardar(capitulos.map(c => c.id !== capId ? c : {
+      ...c, prs: c.prs.map(p => p.id !== prId ? p : { ...p, materiales: p.materiales.filter(m => m.id !== matId) }),
+    }));
+    setConfirmacion(null);
+  }
+  function setMaterial(capId, prId, matId, nuevoMat) {
+    guardar(capitulos.map(c => c.id !== capId ? c : {
+      ...c, prs: c.prs.map(p => p.id !== prId ? p : { ...p, materiales: p.materiales.map(m => m.id === matId ? nuevoMat : m) }),
+    }));
+  }
+
+  const matEditando = editandoMaterial
+    ? capitulos.find(c => c.id === editandoMaterial.capId)?.prs.find(p => p.id === editandoMaterial.prId)?.materiales.find(m => m.id === editandoMaterial.matId)
+    : null;
+
+  return (
+    <div>
+      <p style={{ fontSize: 13, color: '#6B6B66', lineHeight: 1.5, marginBottom: 14 }}>
+        Documentación de control de calidad por material: capítulo → proceso (PR_XXXX) → material, con el estado de cada documento (trazabilidad, DdP, CE, CCRR…). Equivale al Excel <em>_Seguiment_CQ</em>.
+      </p>
+
+      <div style={{ marginBottom: 14 }}>
+        <Btn onClick={lanzarImportacion}>⇪ Importar desde Excel (_Seguiment_CQ.xlsm)</Btn>
+      </div>
+
+      {capitulos.length === 0 ? (
+        <div style={{ textAlign: 'center', padding: '30px 20px' }}>
+          <p style={{ fontSize: 13, color: '#9B9B97', marginBottom: 14 }}>Sin capítulos todavía.</p>
+          <Btn primary onClick={addCapitulo}>+ Añadir capítulo</Btn>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+          {capitulos.map(c => {
+            const open = abierto[c.id];
+            const r = resumenCapituloCQ(c);
+            return (
+              <div key={c.id} style={{ background: '#fff', border: `1px solid ${open ? '#D8D7D1' : '#EDECE7'}`, borderRadius: 10, overflow: 'hidden' }}>
+                <div style={{ padding: isMobile ? '10px 12px' : '10px 14px', display: 'flex', alignItems: 'center', gap: 9 }}>
+                  {editCap === c.id
+                    ? <input autoFocus placeholder="00" value={c.codigo} onChange={e => setCodigoCap(c.id, e.target.value)}
+                        style={{ ...NUM, width: 36, fontSize: 12, padding: '4px 6px', flexShrink: 0 }} />
+                    : c.codigo && <span onClick={() => setAbierto(a => ({ ...a, [c.id]: !a[c.id] }))}
+                        style={{ ...NUM, fontSize: 11.5, fontWeight: 700, color: '#8A8A85', flexShrink: 0, minWidth: 22, cursor: 'pointer' }}>{c.codigo}</span>}
+
+                  {editCap === c.id
+                    ? <input autoFocus={!c.codigo} value={c.titulo} onChange={e => setTituloCap(c.id, e.target.value)} onBlur={() => setEditCap(null)}
+                        style={{ flex: 1, fontSize: 13, fontWeight: 600, padding: '4px 8px' }} />
+                    : <span onClick={() => setAbierto(a => ({ ...a, [c.id]: !a[c.id] }))}
+                        style={{ flex: 1, fontSize: 13.5, fontWeight: 600, color: '#141412', cursor: 'pointer', lineHeight: 1.35, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.titulo}</span>}
+
+                  <span onClick={() => setAbierto(a => ({ ...a, [c.id]: !a[c.id] }))} style={{ ...NUM, fontSize: 10, fontWeight: 600, color: '#BFBEB9', flexShrink: 0, cursor: 'pointer' }}>
+                    {r.total} mat.
+                  </span>
+                  {r.f > 0 && <Pill label={`F·${r.f}`} bg={ESTADOS_DOC_CQ.F.bg} color={ESTADOS_DOC_CQ.F.color} />}
+
+                  <button onClick={e => { e.stopPropagation(); setEditCap(editCap === c.id ? null : c.id); }} title="Editar"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#C5C4BE', fontSize: 12, lineHeight: 1, padding: '0 2px', flexShrink: 0 }}>✎</button>
+                  <button onClick={e => { e.stopPropagation(); setConfirmacion({ titulo: 'Eliminar capítulo', texto: `Vas a eliminar "${c.titulo}" y todos sus procesos y materiales.`, onSi: () => delCapitulo(c.id) }); }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#D4D3CE', fontSize: 16, lineHeight: 1, padding: '0 2px', flexShrink: 0 }}>×</button>
+                  <Icon name="chevronRight" size={11} onClick={() => setAbierto(a => ({ ...a, [c.id]: !a[c.id] }))}
+                    style={{ color: '#C4C3BE', cursor: 'pointer', flexShrink: 0, transition: 'transform .2s', transform: open ? 'rotate(90deg)' : 'none' }} />
+                </div>
+
+                {open && (
+                  <div className="fade" style={{ padding: isMobile ? '2px 12px 12px' : '2px 14px 12px', borderTop: '1px solid #F2F1ED' }}>
+                    {c.prs.map(pr => (
+                      <div key={pr.id} style={{ marginTop: 11, paddingTop: 11, borderTop: '1px solid #F5F4F0' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 7 }}>
+                          <input placeholder="Código (ej. 1711)" value={pr.codigo} onChange={e => setPr(c.id, pr.id, { codigo: e.target.value })}
+                            style={{ ...NUM, width: 80, fontSize: 11.5, fontWeight: 600, padding: '4px 7px', color: '#6B6B66' }} />
+                          <input placeholder="Nombre del proceso" value={pr.titulo} onChange={e => setPr(c.id, pr.id, { titulo: e.target.value })}
+                            style={{ flex: 1, fontSize: 12.5, fontWeight: 600, padding: '4px 8px' }} />
+                          {PERFILES_PROCESO_CQ[pr.codigo] && (
+                            <span title={`Los materiales nuevos de este proceso parten con las F/V de ${PERFILES_PROCESO_CQ[pr.codigo].muestras} materiales ya vistos en obras anteriores`}
+                              style={{ fontSize: 10.5, color: '#8A8A85', background: '#F2F1ED', borderRadius: 12, padding: '2px 8px', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                              perfil ({PERFILES_PROCESO_CQ[pr.codigo].muestras})
+                            </span>
+                          )}
+                          <button onClick={() => setConfirmacion({ titulo: 'Eliminar proceso', texto: `Vas a eliminar "${pr.titulo}" y sus materiales.`, onSi: () => delPr(c.id, pr.id) })}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#D4D3CE', fontSize: 15, lineHeight: 1, padding: '0 3px', flexShrink: 0 }}>×</button>
+                        </div>
+
+                        {pr.materiales.map(m => {
+                          const r2 = resumenMaterialCQ(m);
+                          const accent = r2.f > 0 ? ESTADOS_DOC_CQ.F.dot : (r2.p > 0 || r2.c > 0) ? ESTADOS_DOC_CQ.P.dot : r2.x > 0 ? ESTADOS_DOC_CQ.X.dot : '#E5E4DF';
+                          return (
+                            <div key={m.id} style={{ display: 'flex', gap: 9, alignItems: 'center', padding: '7px 0 7px 10px' }}>
+                              <div style={{ width: 3, alignSelf: 'stretch', borderRadius: 2, background: accent, flexShrink: 0 }} />
+                              <div onClick={() => setEditandoMaterial({ capId: c.id, prId: pr.id, matId: m.id, codigoProceso: pr.codigo })}
+                                style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                                {m.numero && <span style={{ ...NUM, fontSize: 10.5, fontWeight: 700, color: '#BFBEB9', flexShrink: 0 }}>{m.numero}</span>}
+                                <span style={{ flex: 1, fontSize: 13, color: '#18180F', lineHeight: 1.4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.nombre}</span>
+                                <ResumenBadgesCQ r={r2} />
+                              </div>
+                              <button onClick={() => setConfirmacion({ titulo: 'Eliminar material', texto: `Vas a eliminar "${m.nombre}".`, onSi: () => delMaterial(c.id, pr.id, m.id) })}
+                                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#D4D3CE', fontSize: 15, lineHeight: 1, padding: '0 3px', flexShrink: 0 }}>×</button>
+                            </div>
+                          );
+                        })}
+                        <button onClick={() => addMaterial(c.id, pr.id, pr)}
+                          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', padding: '6px', marginTop: 4, borderRadius: 7, border: '1.5px dashed #E5E4DF', background: '#FAFAF8', cursor: 'pointer', fontSize: 12, color: '#8A8A85' }}>
+                          + Añadir material
+                        </button>
+                      </div>
+                    ))}
+                    <button onClick={() => addPr(c.id)}
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', padding: '7px', marginTop: 11, borderRadius: 8, border: '1.5px dashed #E0DFD9', background: 'transparent', cursor: 'pointer', fontSize: 12.5, color: '#8A8A85' }}>
+                      + Añadir proceso (PR_XXXX)
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {capitulos.length > 0 && (
+        <button onClick={addCapitulo}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', padding: '10px', borderRadius: 9, border: '1.5px dashed #E0DFD9', background: 'transparent', cursor: 'pointer', fontSize: 12.5, color: '#8A8A85', fontWeight: 500, marginTop: 8 }}>
+          + Añadir capítulo
+        </button>
+      )}
+
+      {matEditando && (
+        <ModalMaterialCQ
+          material={matEditando}
+          codigoProceso={editandoMaterial.codigoProceso}
+          onChange={nuevoMat => setMaterial(editandoMaterial.capId, editandoMaterial.prId, editandoMaterial.matId, nuevoMat)}
+          onDelete={() => delMaterial(editandoMaterial.capId, editandoMaterial.prId, editandoMaterial.matId)}
+          onClose={() => setEditandoMaterial(null)}
+        />
+      )}
+
+      {importado && (() => {
+        const totalPrs = importado.capitulos.reduce((s, c) => s + c.prs.length, 0);
+        const totalMats = importado.capitulos.reduce((s, c) => s + c.prs.reduce((s2, p) => s2 + p.materiales.length, 0), 0);
+        return (
+          <Modal title="Importar desde Excel" onClose={() => setImportado(null)}
+            footer={<>
+              <Btn onClick={() => setImportado(null)}>Cancelar</Btn>
+              <Btn primary onClick={confirmarImportacion}>Importar y sustituir</Btn>
+            </>}>
+            <p style={{ fontSize: 13, color: '#3A3A36', lineHeight: 1.5, marginBottom: 10 }}>
+              Se ha leído <strong>{importado.nombreArchivo}</strong>:
+            </p>
+            <ul style={{ fontSize: 13, color: '#3A3A36', lineHeight: 1.8, paddingLeft: 20, marginBottom: 12 }}>
+              <li><strong>{importado.capitulos.length}</strong> capítulos</li>
+              <li><strong>{totalPrs}</strong> procesos (PR_XXXX)</li>
+              <li><strong>{totalMats}</strong> materiales</li>
+            </ul>
+            {capitulos.length > 0 && (
+              <p style={{ fontSize: 12.5, color: '#8A1F1F', background: '#FDECEC', border: '1px solid #F9CACA', borderRadius: 8, padding: '8px 10px', lineHeight: 1.5, marginBottom: 10 }}>
+                Ya hay {capitulos.length} capítulo(s) cargados en esta obra: se sustituirán por completo por lo importado.
+              </p>
+            )}
+            {importado.noReconocidas?.length > 0 && (
+              <div style={{ fontSize: 12.5, color: '#7C4A00', background: '#FEF3DB', border: '1px solid #F5DFA8', borderRadius: 8, padding: '8px 10px', lineHeight: 1.5 }}>
+                {importado.noReconocidas.length} fila(s) con contenido que no se han reconocido ni como proceso (PR_XXXX) ni como material — puede que falte algo. Revísalas en el Excel original:
+                <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+                  {importado.noReconocidas.slice(0, 8).map((t, i) => <li key={i}>{t}</li>)}
+                  {importado.noReconocidas.length > 8 && <li>… y {importado.noReconocidas.length - 8} más</li>}
+                </ul>
+              </div>
+            )}
+          </Modal>
+        );
+      })()}
 
       {confirmacion && <ConfirmMini titulo={confirmacion.titulo} texto={confirmacion.texto} onSi={confirmacion.onSi} onNo={() => setConfirmacion(null)} />}
     </div>
@@ -12985,7 +13429,7 @@ export default function App() {
         if (o.actaVO) await window.db.upsertModulo('actas_vo', { id: o.id + '_vo', obra_id: o.id, data: o.actaVO, updated_at: now() });
         for (const acta of (o.actasInsp || [])) await window.db.upsertModulo('actas_insp', { id: acta.id, obra_id: o.id, data: acta, updated_at: now() });
         for (const nota of (o.apuntes || [])) await window.db.upsertModulo('notas', { id: nota.id, obra_id: o.id, data: nota, updated_at: now() });
-        if (o.materiales?.length || o.seguimientoCQ?.length) await window.db.upsertModulo('calidad', { id: o.id + '_cal', obra_id: o.id, data: { materiales: o.materiales || [], seguimientoCQ: o.seguimientoCQ || [] }, updated_at: now() });
+        if (o.materiales?.length || o.seguimientoCQ?.length || o.materialesCQ?.length) await window.db.upsertModulo('calidad', { id: o.id + '_cal', obra_id: o.id, data: { materiales: o.materiales || [], seguimientoCQ: o.seguimientoCQ || [], materialesCQ: o.materialesCQ || [] }, updated_at: now() });
       }
       await cargarObras(userId);
       localStorage.setItem(BACKUP_KEY, new Date().toISOString());
@@ -13051,6 +13495,7 @@ export default function App() {
       apuntes: (modulos?.notas || []).map(r => r.data),
       materiales: modulos?.calidad?.[0]?.data?.materiales || [],
       seguimientoCQ: modulos?.calidad?.[0]?.data?.seguimientoCQ || [],
+      materialesCQ: modulos?.calidad?.[0]?.data?.materialesCQ || [],
       seguimientoPuntos:    (modulos?.seguimiento_puntos    || []).map(r => r.data),
       seguimientoReuniones: (modulos?.seguimiento_reuniones || []).map(r => r.data),
     };
@@ -13320,9 +13765,9 @@ export default function App() {
       } catch (e) { console.error('Error guardando reuniones de seguimiento:', e); }
 
       // Calidad: solo si cambió
-      const calCambio = obra.materiales !== prev.materiales || obra.seguimientoCQ !== prev.seguimientoCQ;
-      if (calCambio && (obra.materiales !== undefined || obra.seguimientoCQ !== undefined)) {
-        await window.db.upsertModulo('calidad', { id: obra.id + '_cal', obra_id: obra.id, data: { materiales: obra.materiales || [], seguimientoCQ: obra.seguimientoCQ || [] }, updated_at: now() });
+      const calCambio = obra.materiales !== prev.materiales || obra.seguimientoCQ !== prev.seguimientoCQ || obra.materialesCQ !== prev.materialesCQ;
+      if (calCambio && (obra.materiales !== undefined || obra.seguimientoCQ !== undefined || obra.materialesCQ !== undefined)) {
+        await window.db.upsertModulo('calidad', { id: obra.id + '_cal', obra_id: obra.id, data: { materiales: obra.materiales || [], seguimientoCQ: obra.seguimientoCQ || [], materialesCQ: obra.materialesCQ || [] }, updated_at: now() });
       }
     } catch (e) {
       console.error('Error guardando obra:', e);
@@ -13340,7 +13785,7 @@ export default function App() {
       fechaCFO: data.fechaCFO || '', logoClienteB64: data.logoClienteB64 || '',
       numActaSeq: 0, estado: 'proyecto',
       disciplinas: [], lotes: [], incidencias: [], apuntes: [],
-      materiales: [], seguimientoCQ: [], actasInsp: [],
+      materiales: [], seguimientoCQ: [], materialesCQ: [], actasInsp: [],
       seguimientoNextNum: 1, seguimientoTematicas: TEMATICAS_SEG_DEF, seguimientoPuntos: [], seguimientoReuniones: [],
       seguimientoFase: 'obra', seguimientoTematicasPorFase: null, seguimientoDirectorio: [],
       creadaEn: now(), _rol: 'owner',
