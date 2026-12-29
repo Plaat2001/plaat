@@ -6932,6 +6932,119 @@ function parseExcelCQ(uint8) {
   return { capitulos, noReconocidas };
 }
 
+// ── Certificación económica mensual (SURIS/CERTIS...) — cruce con materialesCQ ───────────────
+// Vive en obra.certificacionesCQ[]. Avisa de qué MATERIALES concretos de materialesCQ ya se
+// pueden reclamar documentalmente porque su partida ya refleja actividad en la certificación
+// económica de este mes (aunque sea parcial) — igual que Jan lo hace a mano: si este mes se
+// certifica la partida del vidrio 6+6 y no tiene la documentación de ese material, ya puede
+// reclamarla. El cruce es por PARTIDA concreta emparejada con el MATERIAL más parecido, nunca
+// por capítulo entero (un capítulo puede tener decenas de materiales en estados muy distintos).
+// Esto es una pista para saber qué reclamar — no sustituye ni se mezcla con la revisión
+// económica de la certificación (si cuadra con lo ejecutado), que es un control aparte.
+// Formato soportado: la hoja mensual (la que no se llama "RESUMEN") con columnas agrupadas
+// CONTRATO / CERTIFICACIÓN A ORIGEN / ... ANTERIOR ACUMULADA / ... MES ACTUAL / ... PENDIENTE y
+// filas Nat="Partida", verificado contra la certificación real de SURIS (obra CT14, nov-2026).
+// Otros formatos (p.ej. el de CERTIS, con columnas ORIGEN/MES/ANTERIOR/PTE sin esta estructura)
+// no están soportados todavía — se amplía cuando aparezca un ejemplo real.
+function parseExcelCertificacionCQ(uint8) {
+  const wb = XLSX.read(uint8, { type: 'array' });
+  const norm = s => (s == null ? '' : String(s)).trim();
+  const sheetName = wb.SheetNames.find(n => !/^resumen$/i.test(norm(n))) || wb.SheetNames[0];
+  // raw:false para leer los % ya formateados como texto ("9.91%") en vez de la fracción cruda
+  // (0.0991) que da Excel para celdas con formato porcentaje — así num() los trata igual que
+  // los importes, sin necesitar una conversión aparte.
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: false, defval: null });
+  const headerRowIdx = rows.findIndex(r => r.some(c => /^c[oó]digo$/i.test(norm(c))));
+  if (headerRowIdx < 1) return { partidas: [], sheetName, error: 'No se reconoce el formato: falta la fila de cabeceras ("Código").' };
+  const headerRow = rows[headerRowIdx];
+  // La fila con los nombres de grupo (CONTRATO / CERTIFICACIÓN...) no está siempre pegada a la
+  // de cabeceras — puede haber una fila intermedia con los números de fórmula (1,2,3...) — así
+  // que se busca hacia arriba en vez de asumir un desplazamiento fijo.
+  let groupRow = [];
+  for (let gi = headerRowIdx - 1; gi >= Math.max(0, headerRowIdx - 5); gi--) {
+    if ((rows[gi] || []).some(c => /certificaci[oó]n/i.test(norm(c)))) { groupRow = rows[gi]; break; }
+  }
+  const colCodigo = headerRow.findIndex(c => /^c[oó]digo$/i.test(norm(c)));
+  const colNat = headerRow.findIndex(c => /^nat$/i.test(norm(c)));
+  const colTitulo = headerRow.findIndex(c => /cap[ií]tulo/i.test(norm(c)));
+  const colGrupo = regex => groupRow.findIndex(c => regex.test(norm(c)));
+  const colAOrigenInicio = colGrupo(/certificaci[oó]n\s+a\s+origen/i);
+  const colMesInicio = colGrupo(/certificaci[oó]n\s+mes\s+actual/i);
+  if (colCodigo < 0 || colTitulo < 0 || colMesInicio < 0) {
+    return { partidas: [], sheetName, error: 'No se reconoce el formato de esta certificación (faltan columnas esperadas).' };
+  }
+  // Cada grupo son 3 columnas: Medición, Importe, % — así que el importe está en +1 y el % en +2.
+  const colPctAOrigen = colAOrigenInicio >= 0 ? colAOrigenInicio + 2 : -1;
+  const colImporteMes = colMesInicio + 1;
+  const colPctMes = colMesInicio + 2;
+  const num = v => {
+    if (v == null) return 0;
+    const n = parseFloat(norm(v).replace(/[€\s%]/g, '').replace(/,/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  };
+  const partidas = [];
+  for (let i = headerRowIdx + 1; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row) continue;
+    const codigo = norm(row[colCodigo]);
+    const nat = colNat >= 0 ? norm(row[colNat]) : '';
+    const titulo = norm(row[colTitulo]);
+    if (nat.toLowerCase() !== 'partida' || !codigo || !titulo) continue;
+    const importeMes = num(row[colImporteMes]);
+    if (importeMes <= 0) continue; // solo partidas con actividad NUEVA este mes — es la señal para reclamar
+    partidas.push({
+      codigo, titulo, importeMes,
+      pctMes: num(row[colPctMes]),
+      pctAOrigen: colPctAOrigen >= 0 ? num(row[colPctAOrigen]) : null,
+    });
+  }
+  return { partidas, sheetName };
+}
+
+function nuevaCertificacionCQ(partidas, fuente, sheetName) {
+  return { id: uid(), fuente: (fuente || '').trim(), mes: sheetName || '', importadoEn: new Date().toISOString(), partidas };
+}
+
+// Emparejamiento por texto entre el título de una partida certificada y el nombre del material
+// más parecido de materialesCQ — normaliza acentos/mayúsculas y compara por solapamiento de
+// palabras significativas (sin stopwords cortas). Heurística simple a propósito: el modal de
+// importación siempre enseña qué se ha emparejado y deja descartar cada uno antes de guardar.
+function normalizarTextoCert(s) {
+  return (s || '').toString().toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ');
+}
+const STOPWORDS_CERT = new Set(['de', 'y', 'e', 'la', 'el', 'los', 'las', 'con', 'en', 'del', 'a', 'al', 'para', 'por']);
+function palabrasClaveCert(s) {
+  return normalizarTextoCert(s).split(/\s+/).filter(w => w.length > 2 && !STOPWORDS_CERT.has(w));
+}
+function materialesPlanosCQ(capitulos) {
+  const out = [];
+  for (const c of capitulos) for (const p of c.prs) for (const m of p.materiales) {
+    out.push({ capId: c.id, prId: p.id, matId: m.id, capTitulo: c.titulo, nombre: m.nombre, numero: m.numero });
+  }
+  return out;
+}
+function sugerirMaterialCQParaPartida(tituloPartida, materialesPlanos) {
+  const palabrasPartida = new Set(palabrasClaveCert(tituloPartida));
+  if (!palabrasPartida.size) return null;
+  let mejor = null, mejorScore = 0, mejorComunes = 0;
+  for (const mat of materialesPlanos) {
+    const palabrasMat = palabrasClaveCert(mat.nombre);
+    if (!palabrasMat.length) continue;
+    const comunes = palabrasMat.filter(w => palabrasPartida.has(w)).length;
+    // Coeficiente de solapamiento (comunes / el más corto de los dos), no Jaccard — el título de
+    // una partida de presupuesto suele ser mucho más largo y técnico que el nombre del material
+    // en materialesCQ ("Cable tipo RZ1-K 1000, Cu, 5x16 mm2" vs "Cable eléctrico RZ1-K"), así que
+    // dividir por el conjunto más grande castigaba de más coincidencias razonables.
+    const score = comunes / Math.min(palabrasPartida.size, palabrasMat.length);
+    if (score > mejorScore) { mejorScore = score; mejor = mat; mejorComunes = comunes; }
+  }
+  // Exige al menos 2 palabras en común además del umbral de solapamiento, para que un nombre de
+  // material muy corto (1 palabra clave) no case por pura coincidencia de un término genérico.
+  return mejorScore >= 0.4 && mejorComunes >= 2 ? { material: mejor, score: mejorScore } : null;
+}
+
 function importarExcelCQ(cb) {
   const inp = document.createElement('input');
   inp.type = 'file'; inp.accept = '.xlsm,.xlsx,.xls';
@@ -6955,6 +7068,82 @@ function importarExcelCQ(cb) {
     r.readAsArrayBuffer(f);
   };
   inp.click();
+}
+
+function importarCertificacionCQ(cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.xls';
+  inp.style.position = 'fixed'; inp.style.left = '-9999px';
+  document.body.appendChild(inp);
+  inp.onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const data = new Uint8Array(ev.target.result);
+        const { partidas, sheetName, error } = parseExcelCertificacionCQ(data);
+        if (error) alert('No se pudo leer la certificación: ' + error);
+        else if (partidas.length === 0) alert('No se encontraron partidas con actividad nueva este mes en esta certificación.');
+        else cb(partidas, sheetName, f.name);
+      } catch (err) {
+        alert('No se pudo leer el Excel: ' + err.message);
+      }
+      setTimeout(() => { if (inp.parentNode) document.body.removeChild(inp); }, 100);
+    };
+    r.readAsArrayBuffer(f);
+  };
+  inp.click();
+}
+
+// Última actividad de certificación conocida para un MATERIAL de materialesCQ, a partir de los
+// vínculos guardados en m.certCodigos ([{fuente, mes, codigo, titulo, pctMes}], uno por fuente,
+// snapshot de la partida emparejada en el momento de importar). Si hay varias fuentes
+// vinculadas (p.ej. CERTIS + SURIS), se queda con la de mayor % este mes.
+function actividadCertMaterialCQ(material) {
+  const vinculos = material.certCodigos || [];
+  if (!vinculos.length) return null;
+  return vinculos.reduce((mejor, v) => (!mejor || v.pctMes > mejor.pctMes) ? v : mejor, null);
+}
+
+// ── Correo de reclamación ──────────────────────────────────────────────────────────────────
+// Candidatos a reclamar: materiales con actividad de certificación (ya se certificó su partida
+// alguna vez) Y al menos un documento en estado "Falta" — exactamente la señal que usa Jan a
+// mano ("si se ha certificado esto y no tengo la doc, la reclamo"). Se agrupan por capítulo
+// porque así está organizado materialesCQ; el destinatario (a qué subcontratista, qué email) lo
+// decide Jan al enviar, no se guarda ningún directorio de contactos para esto.
+function materialesReclamablesCQ(capitulos) {
+  const out = [];
+  for (const c of capitulos) for (const p of c.prs) for (const m of p.materiales) {
+    const act = actividadCertMaterialCQ(m);
+    if (!act) continue;
+    const faltantes = DOCS_CQ.filter(d => (m.docs?.[d.key] || '') === 'F').map(d => d.label);
+    if (!faltantes.length) continue;
+    out.push({ capId: c.id, prId: p.id, matId: m.id, capTitulo: c.titulo, numero: m.numero, nombre: m.nombre, act, faltantes });
+  }
+  return out;
+}
+function agruparPorCapituloCQ(candidatos) {
+  const porCapitulo = new Map();
+  for (const c of candidatos) {
+    if (!porCapitulo.has(c.capTitulo)) porCapitulo.set(c.capTitulo, []);
+    porCapitulo.get(c.capTitulo).push(c);
+  }
+  return porCapitulo;
+}
+function generarCorreoReclamacionCQ(candidatos) {
+  const porCapitulo = agruparPorCapituloCQ(candidatos);
+  const lineas = [];
+  for (const [capTitulo, mats] of porCapitulo) {
+    lineas.push(capTitulo.toUpperCase());
+    for (const m of mats) {
+      lineas.push(`- ${m.numero ? m.numero + ' ' : ''}${m.nombre}: falta ${m.faltantes.join(', ')}`);
+    }
+    lineas.push('');
+  }
+  const cuerpo = `Hola,\n\nOs escribimos para reclamar la documentación de calidad pendiente de los siguientes materiales, ya certificados en obra:\n\n${lineas.join('\n')}\nGracias.`;
+  const asunto = `Reclamación documentación CQ — ${candidatos.length} material(es) pendientes`;
+  return { asunto, cuerpo };
 }
 
 function SegDocCQ({ value, onChange }) {
@@ -7045,6 +7234,31 @@ function MaterialesCQDetalle({ obra, onSave }) {
   const [editCap, setEditCap] = useState(null);
   const [editandoMaterial, setEditandoMaterial] = useState(null); // { capId, prId, matId }
   const [importado, setImportado] = useState(null); // { capitulos, nombreArchivo }
+  const [importadoCert, setImportadoCert] = useState(null); // { partidas, sheetName, nombreArchivo, fuente, emparejadas, sinEmparejar, excluidas: Set<codigo> }
+  const [reclamacion, setReclamacion] = useState(null); // { candidatos, excluidos: Set<matId> }
+
+  function lanzarReclamacion() {
+    const candidatos = materialesReclamablesCQ(capitulos);
+    if (candidatos.length === 0) { alert('No hay materiales certificados con documentación pendiente ahora mismo.'); return; }
+    setReclamacion({ candidatos, excluidos: new Set() });
+  }
+  function toggleExcluidoReclamacion(matId) {
+    setReclamacion(r => {
+      const excluidos = new Set(r.excluidos);
+      excluidos.has(matId) ? excluidos.delete(matId) : excluidos.add(matId);
+      return { ...r, excluidos };
+    });
+  }
+  function enviarReclamacion() {
+    const incluidos = reclamacion.candidatos.filter(c => !reclamacion.excluidos.has(c.matId));
+    const { asunto, cuerpo } = generarCorreoReclamacionCQ(incluidos);
+    const mailto = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    // location.href (no window.open) — en PWA standalone iOS/Android, window.open con un
+    // esquema mailto puede dejar una pestaña en blanco abierta en vez de lanzar el cliente.
+    if (mailto.length > 1800) alert('El correo es largo: puede que tu cliente de correo recorte el texto. Revisa el cuerpo antes de enviarlo.');
+    window.location.href = mailto;
+    setReclamacion(null);
+  }
 
   function guardar(caps) { onSave({ ...obra, materialesCQ: caps }); }
 
@@ -7054,6 +7268,80 @@ function MaterialesCQDetalle({ obra, onSave }) {
   function confirmarImportacion() {
     guardar(importado.capitulos);
     setImportado(null);
+  }
+
+  function lanzarImportacionCert() {
+    importarCertificacionCQ((partidas, sheetName, nombreArchivo) => {
+      const planos = materialesPlanosCQ(capitulos);
+      const emparejadas = [];
+      const sinEmparejar = [];
+      for (const p of partidas) {
+        const sug = sugerirMaterialCQParaPartida(p.titulo, planos);
+        if (sug) emparejadas.push({ partida: p, material: sug.material, score: sug.score });
+        else sinEmparejar.push(p);
+      }
+      setImportadoCert({ partidas, sheetName, nombreArchivo, fuente: '', emparejadas, sinEmparejar, excluidas: new Set(), altas: {} });
+    });
+  }
+  function confirmarImportacionCert() {
+    const { partidas, sheetName, fuente, emparejadas, excluidas, altas } = importadoCert;
+    if (!fuente.trim()) return; // el botón ya está deshabilitado sin fuente — por si acaso
+    const nuevaCert = nuevaCertificacionCQ(partidas, fuente, sheetName);
+    // Si varias partidas casan con el mismo material, se queda con la de mayor % este mes.
+    const porMaterial = new Map();
+    for (const e of emparejadas) {
+      if (excluidas.has(e.partida.codigo)) continue;
+      const actual = porMaterial.get(e.material.matId);
+      if (!actual || e.partida.pctMes > actual.partida.pctMes) porMaterial.set(e.material.matId, e);
+    }
+    let capitulosActualizados = capitulos.map(c => ({
+      ...c,
+      prs: c.prs.map(p => ({
+        ...p,
+        materiales: p.materiales.map(m => {
+          const e = porMaterial.get(m.id);
+          if (!e) return m;
+          const sinEstaFuente = (m.certCodigos || []).filter(v => v.fuente !== fuente);
+          return { ...m, certCodigos: [...sinEstaFuente, { fuente, mes: sheetName, codigo: e.partida.codigo, titulo: e.partida.titulo, pctMes: e.partida.pctMes }] };
+        }),
+      })),
+    }));
+    // Altas nuevas: partidas certificadas sin material equivalente que Jan ha marcado para dar
+    // de alta — se crean dentro de un proceso "Sin proceso" del capítulo elegido (se crea si no
+    // existe), ya con el aviso de certificación puesto, porque nacen precisamente de esa partida.
+    for (const [codigoPartida, capId] of Object.entries(altas)) {
+      const partida = partidas.find(p => p.codigo === codigoPartida);
+      if (!partida) continue;
+      const nuevoMat = {
+        ...nuevoMaterialCQ(),
+        nombre: partida.titulo,
+        certCodigos: [{ fuente, mes: sheetName, codigo: partida.codigo, titulo: partida.titulo, pctMes: partida.pctMes }],
+      };
+      capitulosActualizados = capitulosActualizados.map(c => {
+        if (c.id !== capId) return c;
+        const prSinProceso = c.prs.find(p => !p.codigo && p.titulo === 'Sin proceso');
+        if (prSinProceso) {
+          return { ...c, prs: c.prs.map(p => p.id !== prSinProceso.id ? p : { ...p, materiales: [...p.materiales, nuevoMat] }) };
+        }
+        return { ...c, prs: [...c.prs, { id: uid(), codigo: '', titulo: 'Sin proceso', materiales: [nuevoMat] }] };
+      });
+    }
+    onSave({ ...obra, materialesCQ: capitulosActualizados, certificacionesCQ: [...(obra.certificacionesCQ || []), nuevaCert] });
+    setImportadoCert(null);
+  }
+  function toggleExcluidaCert(codigo) {
+    setImportadoCert(ic => {
+      const excluidas = new Set(ic.excluidas);
+      excluidas.has(codigo) ? excluidas.delete(codigo) : excluidas.add(codigo);
+      return { ...ic, excluidas };
+    });
+  }
+  function setAltaCert(codigo, capId) {
+    setImportadoCert(ic => {
+      const altas = { ...ic.altas };
+      if (capId) altas[codigo] = capId; else delete altas[codigo];
+      return { ...ic, altas };
+    });
   }
 
   function addCapitulo() {
@@ -7094,6 +7382,13 @@ function MaterialesCQDetalle({ obra, onSave }) {
       ...c, prs: c.prs.map(p => p.id !== prId ? p : { ...p, materiales: p.materiales.map(m => m.id === matId ? nuevoMat : m) }),
     }));
   }
+  function quitarCertMaterial(capId, prId, matId, fuente) {
+    guardar(capitulos.map(c => c.id !== capId ? c : {
+      ...c, prs: c.prs.map(p => p.id !== prId ? p : {
+        ...p, materiales: p.materiales.map(m => m.id !== matId ? m : { ...m, certCodigos: (m.certCodigos || []).filter(v => v.fuente !== fuente) }),
+      }),
+    }));
+  }
 
   const matEditando = editandoMaterial
     ? capitulos.find(c => c.id === editandoMaterial.capId)?.prs.find(p => p.id === editandoMaterial.prId)?.materiales.find(m => m.id === editandoMaterial.matId)
@@ -7105,8 +7400,10 @@ function MaterialesCQDetalle({ obra, onSave }) {
         Documentación de control de calidad por material: capítulo → proceso (PR_XXXX) → material, con el estado de cada documento (trazabilidad, DdP, CE, CCRR…). Equivale al Excel <em>_Seguiment_CQ</em>.
       </p>
 
-      <div style={{ marginBottom: 14 }}>
+      <div style={{ marginBottom: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         <Btn onClick={lanzarImportacion}>⇪ Importar desde Excel (_Seguiment_CQ.xlsm)</Btn>
+        <Btn onClick={lanzarImportacionCert}>📋 Importar certificación mensual</Btn>
+        <Btn onClick={lanzarReclamacion}>✉ Generar correo de reclamación</Btn>
       </div>
 
       {capitulos.length === 0 ? (
@@ -7176,6 +7473,17 @@ function MaterialesCQDetalle({ obra, onSave }) {
                                 style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
                                 {m.numero && <span style={{ ...NUM, fontSize: 10.5, fontWeight: 700, color: '#BFBEB9', flexShrink: 0 }}>{m.numero}</span>}
                                 <span style={{ flex: 1, fontSize: 13, color: '#18180F', lineHeight: 1.4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.nombre}</span>
+                                {(() => {
+                                  const act = actividadCertMaterialCQ(m);
+                                  if (!act) return null;
+                                  return (
+                                    <span onClick={e => { e.stopPropagation(); quitarCertMaterial(c.id, pr.id, m.id, act.fuente); }}
+                                      title={`Certificado en "${act.titulo}" (${act.mes}, ${act.fuente}) — ${act.pctMes}% este mes. Clic para quitar el aviso.`}
+                                      style={{ fontSize: 10.5, padding: '2px 8px', borderRadius: 20, fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0, cursor: 'pointer', background: '#E7F0FB', color: '#1F4E8A' }}>
+                                      📋 {act.pctMes}%
+                                    </span>
+                                  );
+                                })()}
                                 <ResumenBadgesCQ r={r2} />
                               </div>
                               <button onClick={() => setConfirmacion({ titulo: 'Eliminar material', texto: `Vas a eliminar "${m.nombre}".`, onSi: () => delMaterial(c.id, pr.id, m.id) })}
@@ -7249,6 +7557,122 @@ function MaterialesCQDetalle({ obra, onSave }) {
                 </ul>
               </div>
             )}
+          </Modal>
+        );
+      })()}
+
+      {importadoCert && (
+        <Modal title="Importar certificación mensual" onClose={() => setImportadoCert(null)} wide
+          footer={<>
+            <Btn onClick={() => setImportadoCert(null)}>Cancelar</Btn>
+            <Btn primary disabled={!importadoCert.fuente.trim()} onClick={confirmarImportacionCert}>
+              Importar{(() => {
+                const nMarcar = importadoCert.emparejadas.length - importadoCert.excluidas.size;
+                const nAltas = Object.keys(importadoCert.altas).length;
+                const partes = [];
+                if (nMarcar) partes.push(`marca ${nMarcar}`);
+                if (nAltas) partes.push(`da de alta ${nAltas}`);
+                return partes.length ? ` (${partes.join(' · ')})` : '';
+              })()}
+            </Btn>
+          </>}>
+          <p style={{ fontSize: 13, color: '#3A3A36', lineHeight: 1.5, marginBottom: 10 }}>
+            Se ha leído <strong>{importadoCert.nombreArchivo}</strong> (hoja "{importadoCert.sheetName}"): <strong>{importadoCert.partidas.length}</strong> partida(s) con actividad nueva este mes. Indica a qué subcontratista pertenece.
+          </p>
+          <input placeholder="Subcontratista / fuente (ej. SURIS, CERTIS) — obligatorio" value={importadoCert.fuente}
+            onChange={e => setImportadoCert(ic => ({ ...ic, fuente: e.target.value }))}
+            style={{ width: '100%', fontSize: 13, marginBottom: 4 }} />
+          <p style={{ fontSize: 11, color: '#9B9B97', margin: '0 0 10px' }}>
+            Necesario para no mezclar la actividad de distintos subcontratistas en el mismo material.
+          </p>
+
+          <div style={{ fontSize: 11.5, fontWeight: 700, color: '#8A8A85', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '.03em' }}>
+            Emparejadas con un material ({importadoCert.emparejadas.length})
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 14 }}>
+            {importadoCert.emparejadas.length === 0 && <p style={{ fontSize: 12.5, color: '#9B9B97' }}>Ninguna partida se pareció lo bastante a un material ya dado de alta.</p>}
+            {importadoCert.emparejadas.map(e => {
+              const excluida = importadoCert.excluidas.has(e.partida.codigo);
+              return (
+                <label key={e.partida.codigo} style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '7px 9px', borderRadius: 8, background: excluida ? '#F7F6F3' : '#EDF5E8', border: `1px solid ${excluida ? '#EDECE7' : '#D7EBCB'}`, cursor: 'pointer', opacity: excluida ? 0.55 : 1 }}>
+                  <input type="checkbox" checked={!excluida} onChange={() => toggleExcluidaCert(e.partida.codigo)} style={{ flexShrink: 0 }} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 600, color: '#18180F', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {e.material.nombre} <span style={{ fontWeight: 400, color: '#9B9B97' }}>({e.material.capTitulo})</span>
+                    </div>
+                    <div style={{ fontSize: 11, color: '#6B6B66', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>← "{e.partida.titulo}" · {e.partida.pctMes}% este mes</div>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+
+          {importadoCert.sinEmparejar.length > 0 && (
+            <>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#8A8A85', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '.03em' }}>
+                Certificadas sin material identificado ({importadoCert.sinEmparejar.length})
+              </div>
+              <p style={{ fontSize: 11.5, color: '#9B9B97', lineHeight: 1.5, marginTop: 0, marginBottom: 8 }}>
+                No todas necesitan un material en Materiales CQ (muchas partidas de obra civil no llevan documentación aparte) — da de alta solo las que reconozcas como un material que sí hay que seguir.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 6 }}>
+                {importadoCert.sinEmparejar.slice(0, 40).map((p, i) => {
+                  const alta = importadoCert.altas[p.codigo];
+                  return (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 9px', borderRadius: 7, background: alta ? '#EDF5E8' : 'transparent' }}>
+                      <span style={{ flex: 1, fontSize: 12, color: '#6B6B66', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {p.titulo} <span style={{ color: '#BFBEB9' }}>({p.pctMes}%)</span>
+                      </span>
+                      <select value={alta || ''} onChange={e => setAltaCert(p.codigo, e.target.value)}
+                        style={{ fontSize: 11, padding: '3px 5px', maxWidth: 170, flexShrink: 0, color: alta ? '#2D5E10' : '#9B9B97' }}>
+                        <option value="">+ Dar de alta en…</option>
+                        {capitulos.map(cap => <option key={cap.id} value={cap.id}>{cap.titulo}</option>)}
+                      </select>
+                    </div>
+                  );
+                })}
+                {importadoCert.sinEmparejar.length > 40 && <p style={{ fontSize: 11.5, color: '#9B9B97', margin: '4px 0 0' }}>… y {importadoCert.sinEmparejar.length - 40} más (no mostradas aquí, pero quedan en el histórico de la certificación).</p>}
+              </div>
+            </>
+          )}
+
+          <p style={{ fontSize: 11.5, color: '#9B9B97', lineHeight: 1.5, marginTop: 12 }}>
+            El emparejamiento es por similitud de texto, no siempre acierta: desmarca las que no correspondan. En cualquier material ya marcado, un clic en el aviso 📋 lo quita.
+          </p>
+        </Modal>
+      )}
+
+      {reclamacion && (() => {
+        const porCapitulo = agruparPorCapituloCQ(reclamacion.candidatos);
+        const nIncluidos = reclamacion.candidatos.length - reclamacion.excluidos.size;
+        return (
+          <Modal title="Correo de reclamación" onClose={() => setReclamacion(null)} wide
+            footer={<>
+              <Btn onClick={() => setReclamacion(null)}>Cancelar</Btn>
+              <Btn primary disabled={nIncluidos === 0} onClick={enviarReclamacion}>✉ Abrir correo con {nIncluidos} material(es)</Btn>
+            </>}>
+            <p style={{ fontSize: 13, color: '#3A3A36', lineHeight: 1.5, marginBottom: 12 }}>
+              Materiales ya certificados con documentación pendiente. Desmarca los que no quieras incluir — se abrirá tu cliente de correo con el asunto y el texto ya rellenados, para que elijas el destinatario y lo revises antes de enviar.
+            </p>
+            {[...porCapitulo.entries()].map(([capTitulo, mats]) => (
+              <div key={capTitulo} style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#8A8A85', marginBottom: 5, textTransform: 'uppercase', letterSpacing: '.03em' }}>{capTitulo}</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {mats.map(c => {
+                    const excluido = reclamacion.excluidos.has(c.matId);
+                    return (
+                      <label key={c.matId} style={{ display: 'flex', alignItems: 'flex-start', gap: 9, padding: '7px 9px', borderRadius: 8, background: excluido ? '#F7F6F3' : '#FDECEC', border: `1px solid ${excluido ? '#EDECE7' : '#F9CACA'}`, cursor: 'pointer', opacity: excluido ? 0.55 : 1 }}>
+                        <input type="checkbox" checked={!excluido} onChange={() => toggleExcluidoReclamacion(c.matId)} style={{ marginTop: 3, flexShrink: 0 }} />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: 12.5, fontWeight: 600, color: '#18180F' }}>{c.numero ? c.numero + ' ' : ''}{c.nombre}</div>
+                          <div style={{ fontSize: 11, color: '#6B6B66' }}>Falta: {c.faltantes.join(', ')}</div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </Modal>
         );
       })()}
@@ -13429,7 +13853,7 @@ export default function App() {
         if (o.actaVO) await window.db.upsertModulo('actas_vo', { id: o.id + '_vo', obra_id: o.id, data: o.actaVO, updated_at: now() });
         for (const acta of (o.actasInsp || [])) await window.db.upsertModulo('actas_insp', { id: acta.id, obra_id: o.id, data: acta, updated_at: now() });
         for (const nota of (o.apuntes || [])) await window.db.upsertModulo('notas', { id: nota.id, obra_id: o.id, data: nota, updated_at: now() });
-        if (o.materiales?.length || o.seguimientoCQ?.length || o.materialesCQ?.length) await window.db.upsertModulo('calidad', { id: o.id + '_cal', obra_id: o.id, data: { materiales: o.materiales || [], seguimientoCQ: o.seguimientoCQ || [], materialesCQ: o.materialesCQ || [] }, updated_at: now() });
+        if (o.materiales?.length || o.seguimientoCQ?.length || o.materialesCQ?.length || o.certificacionesCQ?.length) await window.db.upsertModulo('calidad', { id: o.id + '_cal', obra_id: o.id, data: { materiales: o.materiales || [], seguimientoCQ: o.seguimientoCQ || [], materialesCQ: o.materialesCQ || [], certificacionesCQ: o.certificacionesCQ || [] }, updated_at: now() });
       }
       await cargarObras(userId);
       localStorage.setItem(BACKUP_KEY, new Date().toISOString());
@@ -13496,6 +13920,7 @@ export default function App() {
       materiales: modulos?.calidad?.[0]?.data?.materiales || [],
       seguimientoCQ: modulos?.calidad?.[0]?.data?.seguimientoCQ || [],
       materialesCQ: modulos?.calidad?.[0]?.data?.materialesCQ || [],
+      certificacionesCQ: modulos?.calidad?.[0]?.data?.certificacionesCQ || [],
       seguimientoPuntos:    (modulos?.seguimiento_puntos    || []).map(r => r.data),
       seguimientoReuniones: (modulos?.seguimiento_reuniones || []).map(r => r.data),
     };
@@ -13765,9 +14190,9 @@ export default function App() {
       } catch (e) { console.error('Error guardando reuniones de seguimiento:', e); }
 
       // Calidad: solo si cambió
-      const calCambio = obra.materiales !== prev.materiales || obra.seguimientoCQ !== prev.seguimientoCQ || obra.materialesCQ !== prev.materialesCQ;
-      if (calCambio && (obra.materiales !== undefined || obra.seguimientoCQ !== undefined || obra.materialesCQ !== undefined)) {
-        await window.db.upsertModulo('calidad', { id: obra.id + '_cal', obra_id: obra.id, data: { materiales: obra.materiales || [], seguimientoCQ: obra.seguimientoCQ || [], materialesCQ: obra.materialesCQ || [] }, updated_at: now() });
+      const calCambio = obra.materiales !== prev.materiales || obra.seguimientoCQ !== prev.seguimientoCQ || obra.materialesCQ !== prev.materialesCQ || obra.certificacionesCQ !== prev.certificacionesCQ;
+      if (calCambio && (obra.materiales !== undefined || obra.seguimientoCQ !== undefined || obra.materialesCQ !== undefined || obra.certificacionesCQ !== undefined)) {
+        await window.db.upsertModulo('calidad', { id: obra.id + '_cal', obra_id: obra.id, data: { materiales: obra.materiales || [], seguimientoCQ: obra.seguimientoCQ || [], materialesCQ: obra.materialesCQ || [], certificacionesCQ: obra.certificacionesCQ || [] }, updated_at: now() });
       }
     } catch (e) {
       console.error('Error guardando obra:', e);
@@ -13785,7 +14210,7 @@ export default function App() {
       fechaCFO: data.fechaCFO || '', logoClienteB64: data.logoClienteB64 || '',
       numActaSeq: 0, estado: 'proyecto',
       disciplinas: [], lotes: [], incidencias: [], apuntes: [],
-      materiales: [], seguimientoCQ: [], materialesCQ: [], actasInsp: [],
+      materiales: [], seguimientoCQ: [], materialesCQ: [], certificacionesCQ: [], actasInsp: [],
       seguimientoNextNum: 1, seguimientoTematicas: TEMATICAS_SEG_DEF, seguimientoPuntos: [], seguimientoReuniones: [],
       seguimientoFase: 'obra', seguimientoTematicasPorFase: null, seguimientoDirectorio: [],
       creadaEn: now(), _rol: 'owner',
